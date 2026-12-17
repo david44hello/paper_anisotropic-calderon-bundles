@@ -1,0 +1,1291 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{
+  pdftitle={One Boundary Patch Solves Calderon's (1980) Inverse Problem for Smooth Bundles, Connections, and Potentials},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newtheoremstyle{breakopen}
+  {\topsep}{\topsep}
+  {\normalfont}{}
+  {\bfseries}{.}
+  {\newline}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{breakopen}
+\newtheorem{openquestion}{Open Question}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.8em,itemsep=2pt,topsep=3pt}
+
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Ugrp}{U}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\divop}{div}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Sch}{Sch}
+\DeclareMathOperator{\Reop}{Re}
+\DeclareMathOperator{\Imop}{Im}
+\newcommand{\fraku}{\mathfrak{u}}
+\newcommand{\frakgl}{\mathfrak{gl}}
+\newcommand{\frakX}{\mathfrak{X}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\tanop}{\mathrm{tan}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\newsub}{\mathrm{new}}
+
+\title[One Boundary Patch Solves the Bundle Calder\'on Problem]{One Boundary Patch Solves Calder\'on's (1980) Inverse Problem for Smooth Bundles, Connections, and Potentials}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35R30, 58J32; Secondary 53C21, 58J05}
+\keywords{Anisotropic Calder\'on problem, inverse boundary problem, connection Laplacian, Hermitian vector bundle, unitary connection, Helmholtz operator, Schr\"odinger potential}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove global one-patch uniqueness for the smooth ($C^\infty$) anisotropic Calder\'on problem in every dimension $n \ge 3$. The operators are connection Laplacians $L_{g,A,Q} = d_A^{*_g} d_A + Q$ on Hermitian vector bundles $(E,h) \to (M,g)$ of arbitrary rank, possibly topologically nontrivial. We do not assume real-analyticity, conformally transversally anisotropic geometry, Yang--Mills equations, or positivity of $Q$. Four settings remove the single-frequency conformal--potential gauge. First, at $Q = 0$ and $\lambda = 0$, one-patch measurements recover the unknown manifold $M$, metric $g$, Hermitian or Euclidean bundle $(E,h)$, and unitary or orthogonal connection $A$ simultaneously. Second, on any fixed smooth manifold $(M,g)$, single-frequency one-patch data determine $(E,h,A,Q)$. In rank one, this settles the smooth scalar and magnetic Schr\"odinger problems. Third, a common constant normalized trace $\frac{1}{r}\tr Q = c_0$ (for example, smooth anisotropic Helmholtz operators) gives single-frequency recovery of all five objects. Fourth, two distinct real non-Dirichlet frequencies recover an unrestricted unknown $(M,g,E,h,A,Q)$. Key steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{The local algebra on which the proofs rest is verified in Lean 4, checked with lake comparator using nanoda 0.4.32: the splitting (2.5) of the boundary symbol identity (2.2), the two-frequency identity (2.9) at the level of values, the matrix bookkeeping (6.11)--(6.12) and Remark 6.4, the claim on cubic conformal Killing fields in the proof of Lemma 6.5, the step (6.18) given the spanning of Lemma 6.1, the identities (7.11), (7.13)--(7.14) and the exponential step of (7.15), the passage from (7.16) to (7.5), the contractions (7.17), the identities (7.19)--(7.21) from the difference formula for Ricci tensors, and the elimination of the conformal factor in Proposition 7.3: in Case 1 from (7.5), with open-set unique continuation \cite{Hor85} taken as given, and in Case 3 from (7.27) once (7.30) holds. Theorems 1.1--1.4 as stated, the elliptic boundary-value theory behind them and Lemma 7.2 are not formalized. Lean source: \url{https://github.com/david44hello/paper_anisotropic-calderon-bundles/tree/v1/lean}}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Main Contributions}\label{subsec:contrib}
+
+Let $n \ge 3$ and $r \ge 1$ be integers. In this paper we prove global uniqueness for the smooth ($C^\infty$) anisotropic Calder\'on problem for Hermitian connection Laplacians with smooth Hermitian zeroth-order potentials. The data are Dirichlet-to-Neumann measurements on a single nonempty open boundary patch $\Gamma$. We do not assume real-analyticity, conformally transversally anisotropic (CTA) geometry, global bundle triviality, Yang--Mills equations, or positivity of the potential. The four main results remove the single-frequency conformal--potential gauge in each of the following regimes:
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig1_calderon_landscape.pdf}
+\caption{Landscape of one-patch anisotropic Calder\'on uniqueness in dimension $n \ge 3$ for the four geometric settings of Theorems~\ref{thm:q0}--\ref{thm:two-freq}. (a)~Prior results. They cover real-analytic manifolds and bundles~\cite{LU89,LU01,LLS18,GK25,CLLT26} and restricted smooth classes: CTA or conformal-product geometries, Yang--Mills connections, scalar zero-potential metrics, and trivial rank-two zero-potential bundles~\cite{Cek17,Cek20,Cek24,Ope26a,Ope26b}. General smooth manifolds with arbitrary-rank nontrivial bundles and indefinite potentials were open. (b)~Theorems~\ref{thm:q0}--\ref{thm:two-freq} and Corollaries~\ref{cor:scalar}--\ref{cor:real} settle all four smooth one-patch regimes, with no analyticity, CTA, Yang--Mills, triviality, or positivity hypotheses.}
+\label{fig:landscape}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Arbitrary-rank nontrivial bundles and unknown manifold topology (Theorem~\ref{thm:q0}).} Take zero potential and zero frequency. Then one-patch measurements of $d_A^{*_g} d_A$ recover the smooth manifold $M$, the Riemannian metric $g$, the Hermitian vector bundle $(E,h)$ of arbitrary rank $r \ge 1$, and the smooth unitary connection $A$, all at once. The bundle need not be globally trivial, and the interior topology is not fixed. Recovery is up to a smooth diffeomorphism and a unitary bundle isomorphism extending the given identifications on $\Gamma$. This extends the smooth trivial rank-two result of~\cite{Ope26b} to arbitrary rank and nontrivial topology. It also removes the real-analyticity hypothesis of Gabdurakhmanov and Kokarev~\cite{GK25}, real Euclidean vector bundles included (by complexification, Corollary~\ref{cor:real}).
+\item \textbf{Fixed-metric uniqueness with potential on arbitrary smooth manifolds (Theorem~\ref{thm:fixed-metric}).} Fix any compact connected smooth Riemannian $n$-manifold $(M,g)$ with $n \ge 3$. No CTA, simple-metric, or real-analyticity assumption is made. Then one-patch measurements of $d_A^{*_g} d_A + Q - \lambda I$ at any real non-Dirichlet frequency $\lambda$ determine $(E,h,A,Q)$ up to unitary bundle isomorphism fixing $\Gamma$. In rank $r = 1$ this settles the smooth one-patch anisotropic Calder\'on problem for scalar Schr\"odinger operators $-\Delta_g + q$ and for magnetic Schr\"odinger operators, on arbitrary smooth manifolds of dimension $n \ge 3$ (Corollary~\ref{cor:scalar}).
+\item \textbf{Single-frequency recovery for constant-trace potentials and smooth anisotropic Helmholtz operators (Theorem~\ref{thm:const-trace}).} Let $(M,g,E,h,A,Q)$ be unknown, with a common constant normalized trace $\frac{1}{r}\tr Q = c_0$. This covers trace-free Hermitian potentials in rank $r \ge 2$. It also covers the anisotropic Helmholtz operator $d_A^{*_g} d_A - \lambda I$ at any real non-Dirichlet frequency $\lambda \neq 0$, in every rank $r \ge 1$. In this setting, single-frequency one-patch measurements determine all five objects $(M,g,E,h,A,Q)$, with no conformal ambiguity. This extends the real-analytic constant-potential scalar setting of C\^arstea, Liimatainen, Lin, and Trad~\cite{CLLT26} to smooth manifolds, arbitrary-rank nontrivial bundles, unitary connections, and constant-trace matrix potentials. By Case~1 of Proposition~\ref{prop:local-elim}, the conformal factor in~\cite[Theorem~1.1]{CLLT26} can likewise be removed for constant scalar potentials.
+\item \textbf{Two-frequency recovery of unrestricted metrics, bundles, connections, and potentials (Theorem~\ref{thm:two-freq}).} Now let $(M,g,E,h,A,Q)$ be completely unknown, with no trace, positivity, or smallness restriction on $Q$. Take one-patch measurements at two distinct real non-Dirichlet frequencies $\lambda_1 \neq \lambda_2$; any two will do. They break the conformal--potential gauge and recover $(M,g,E,h,A,Q)$ up to a smooth diffeomorphism and a unitary bundle isomorphism extending the given identifications on $\Gamma$.
+\end{itemize}
+
+\subsection{Geometric Setup and Boundary Measurements}\label{subsec:setup}
+
+Let $M$ be a compact connected smooth $n$-manifold ($n \ge 3$) with nonempty smooth boundary $\partial M$ and a smooth Riemannian metric $g$ up to $\partial M$. All integrals on $M$ and $\partial M$ use Riemannian densities $dV_g$ and $dS_g$; no orientation of $M$ is assumed. Let $(E, h) \to M$ be a smooth complex Hermitian vector bundle of rank $r \ge 1$, where $\langle \cdot, \cdot \rangle_h$ is complex-linear in the first entry and antilinear in the second. Let $A$ be a smooth unitary connection on $(E, h)$ with covariant exterior derivative $d_A : C^\infty(M; E) \to C^\infty(M; T^*M \otimes E)$ and formal $L^2$-adjoint $d_A^{*_g}$. Write $\Delta_g = \divop_g \nabla_g$ for the analyst's (nonpositive) scalar Laplace--Beltrami operator, and $\Delta_{g, A} = -d_A^{*_g} d_A$ for the rough connection Laplacian. Take a smooth fiberwise Hermitian endomorphism $Q \in C^\infty(M; \End_{\Herm}(E))$. The operator studied here is the formally self-adjoint elliptic operator
+\begin{equation}\label{eq:1.1}
+L_{g,A,Q} := d_A^{*_g} d_A + Q = -\Delta_{g,A} + Q, \qquad L_{g,A,Q,\lambda} := L_{g,A,Q} - \lambda I_E = -\Delta_{g,A} + V, \qquad V := Q - \lambda I_E,
+\end{equation}
+where $\lambda \in \bR$ is a real spectral parameter.
+
+Denote by $L_{g,A,Q,D}$ the zero-Dirichlet self-adjoint realization of $L_{g,A,Q}$ on $H_0^1(M; E) \cap H^2(M; E)$. Its spectrum $\sigma_D(L_{g,A,Q}) \subset \bR$ is discrete and bounded below. Suppose $\lambda \notin \sigma_D(L_{g,A,Q})$. Then for every $f \in H^{1/2}(\partial M; E|_{\partial M})$, elliptic regularity and the Fredholm alternative give a unique solution $u_f = u_f^{g,A,Q,\lambda} \in H^1(M; E)$ to
+\begin{equation}\label{eq:1.2}
+(L_{g,A,Q} - \lambda I_E)\, u_f = 0 \quad \text{in } M, \qquad u_f|_{\partial M} = f,
+\end{equation}
+smooth up to $\partial M$ whenever $f \in C^\infty(\partial M; E|_{\partial M})$. Let $\Gamma \subseteq \partial M$ be a nonempty relatively open subset. It may be all of $\partial M$, it need not be connected, and $\partial M$ may have several components. Both~\cite[Theorem~1.1]{Ope26a} and~\cite[Theorem~1.1]{Ope26b} state properness $\Gamma \subsetneq \partial M$. The proof here invokes neither global theorem. It attaches the exterior cap over a closed ball compactly inside one chart of $\Gamma$, so the case $\Gamma = \partial M$ is covered directly, without puncturing. The local Dirichlet-to-Neumann sesquilinear form $\Lambda_{g,A,Q,\lambda,\Gamma}$ on $C_c^\infty(\Gamma; E|_\Gamma)$ is
+\begin{equation}\label{eq:1.3}
+\langle \Lambda_{g,A,Q,\lambda,\Gamma} f, \tilde{f} \rangle := \int_M \Big(\langle d_A u_f, d_A u_{\tilde{f}} \rangle_{g,h} + \langle (Q - \lambda I_E) u_f, u_{\tilde{f}} \rangle_h\Big)\, dV_g = \int_\Gamma \langle \nabla^A_{\nu_g} u_f, \tilde{f} \rangle_h\, dS_g,
+\end{equation}
+for all $f, \tilde{f} \in C_c^\infty(\Gamma; E|_\Gamma)$, where $\nu_g$ is the outward unit normal to $\partial M$. So~\eqref{eq:1.3} encodes the covariant normal flux together with the boundary surface density $dS_g$. Neither the boundary metric nor the boundary measure is assumed known in advance.
+
+Now compare two geometric tuples $(M_1, g_1, E_1, h_1, A_1, Q_1)$ and $(M_2, g_2, E_2, h_2, A_2, Q_2)$ of the same dimension $n \ge 3$ and bundle rank $r \ge 1$. We do not assume $M_1 = M_2$, nor global bundle triviality. Instead, fix a nonempty open boundary patch identification. It consists of a smooth diffeomorphism $\psi_\Gamma : \Gamma_2 \to \Gamma_1$ between nonempty relatively open subsets $\Gamma_j \subseteq \partial M_j$, covered by a smooth unitary bundle isomorphism $\Psi_\Gamma : (E_2, h_2)|_{\Gamma_2} \to \psi_\Gamma^*(E_1, h_1)|_{\Gamma_2}$. Identify $\Gamma_1$ with $\Gamma_2$ via $\psi_\Gamma$, and $E_1|_{\Gamma_1}$ with $E_2|_{\Gamma_2}$ via $\Psi_\Gamma$. We then write $\Gamma$ for the common boundary patch and $E|_\Gamma$ for the common restricted Hermitian bundle. Let $\Phi : M_2 \to M_1$ be a smooth diffeomorphism and $J : (E_2, h_2) \to \Phi^*(E_1, h_1)$ a smooth unitary bundle isomorphism. The notation $\Phi|_\Gamma = \Id$ and $J|_\Gamma = I$ means $\Phi|_{\Gamma_2} = \psi_\Gamma$ and $J|_{\Gamma_2} = \Psi_\Gamma$. The pullback $\Phi^* A_1$ is a unitary connection on $\Phi^* E_1$, and $J$ intertwines $A_2$ with $\Phi^* A_1$ precisely when
+\begin{equation}\label{eq:1.4}
+J^{-1} \circ d_{\Phi^* A_1} \circ J = d_{A_2}, \qquad \text{i.e., } d_{\Phi^* A_1}(J u) = J\, d_{A_2} u \quad \text{for all } u \in C^\infty(M_2; E_2),
+\end{equation}
+while the potential transforms by $Q_2 = J^{-1} (\Phi^* Q_1) J$. Take any pair $(\Phi, J)$ with $\Phi|_\Gamma = \Id$, $J|_\Gamma = I$, $g_2 = \Phi^* g_1$, $d_{\Phi^* A_1} \circ J = J \circ d_{A_2}$, and $Q_2 = J^{-1}(\Phi^* Q_1)J$. Such a pair leaves the local form~\eqref{eq:1.3} invariant at every non-Dirichlet frequency $\lambda$; the solutions are related by $u_2 = J^{-1}(u_1 \circ \Phi)$.
+
+\subsection{Statements of the Main Theorems}\label{subsec:theorems}
+
+\begin{theorem}[Arbitrary-rank nontrivial bundles, connections, metrics, and unknown topology at $Q = 0$]\label{thm:q0}
+Let $n \ge 3$ and $r \ge 1$. For $j = 1, 2$, let $(M_j, g_j)$ be compact connected smooth $n$-manifolds with nonempty smooth boundary, $(E_j, h_j) \to M_j$ smooth Hermitian vector bundles of rank $r$, and $A_j$ smooth unitary connections on $(E_j, h_j)$, with an identified open boundary patch $(\Gamma, E|_\Gamma)$ as above. If
+\begin{equation}\label{eq:1.5}
+\langle \Lambda_{g_1, A_1, 0, 0, \Gamma} f, \tilde{f} \rangle = \langle \Lambda_{g_2, A_2, 0, 0, \Gamma} f, \tilde{f} \rangle \qquad \text{for all } f, \tilde{f} \in C_c^\infty(\Gamma; E|_\Gamma),
+\end{equation}
+then there exist a smooth diffeomorphism $\Phi : M_2 \to M_1$ and a smooth unitary bundle isomorphism $J : (E_2, h_2) \to \Phi^*(E_1, h_1)$ such that $\Phi|_\Gamma = \Id$, $J|_\Gamma = I$, $g_2 = \Phi^* g_1$, and $d_{\Phi^* A_1} \circ J = J \circ d_{A_2}$.
+\end{theorem}
+
+\begin{theorem}[Fixed-metric smooth anisotropic Calder\'on uniqueness with arbitrary bundle, connection, and potential]\label{thm:fixed-metric}
+Let $(M, g)$ be a fixed compact connected smooth Riemannian $n$-manifold ($n \ge 3$) with nonempty smooth boundary, and let $\Gamma \subseteq \partial M$ be nonempty and relatively open. For $j = 1, 2$, let $(E_j, h_j) \to M$ be smooth Hermitian vector bundles of rank $r \ge 1$ with a smooth unitary identification $(E_2, h_2)|_\Gamma \to (E_1, h_1)|_\Gamma$ covering $\Id_\Gamma$, $A_j$ smooth unitary connections, and $Q_j \in C^\infty(M; \End_{\Herm}(E_j))$ smooth Hermitian potentials. Let $\lambda \in \bR \setminus (\sigma_D(L_{g,A_1,Q_1}) \cup \sigma_D(L_{g,A_2,Q_2}))$. If
+\begin{equation}\label{eq:1.6}
+\langle \Lambda_{g, A_1, Q_1, \lambda, \Gamma} f, \tilde{f} \rangle = \langle \Lambda_{g, A_2, Q_2, \lambda, \Gamma} f, \tilde{f} \rangle \qquad \text{for all } f, \tilde{f} \in C_c^\infty(\Gamma; E|_\Gamma),
+\end{equation}
+then there exists a smooth unitary bundle isomorphism $J : (E_2, h_2) \to (E_1, h_1)$ over $\Id_M$ such that $J|_\Gamma = I$, $d_{A_1} \circ J = J \circ d_{A_2}$, and $Q_2 = J^{-1} Q_1 J$.
+\end{theorem}
+
+\begin{theorem}[Single-frequency recovery for constant-trace potentials and anisotropic Helmholtz operators]\label{thm:const-trace}
+Let $n \ge 3$ and $r \ge 1$, and let $(M_j, g_j, E_j, h_j, A_j, Q_j)$ ($j = 1, 2$) be smooth geometric tuples with identified boundary patch $(\Gamma, E|_\Gamma)$. Assume that there is a constant $c_0 \in \bR$ such that
+\begin{equation}\label{eq:1.7}
+\frac{1}{r}\tr Q_1 = \frac{1}{r}\tr Q_2 \equiv c_0 \quad \text{on } M_1 \text{ and } M_2,
+\end{equation}
+and let $\lambda \in \bR \setminus (\sigma_D(L_{g_1,A_1,Q_1}) \cup \sigma_D(L_{g_2,A_2,Q_2}))$. If $\Lambda_{g_1,A_1,Q_1,\lambda,\Gamma} = \Lambda_{g_2,A_2,Q_2,\lambda,\Gamma}$, then there exist a smooth diffeomorphism $\Phi : M_2 \to M_1$ and a smooth unitary bundle isomorphism $J : (E_2, h_2) \to \Phi^*(E_1, h_1)$ such that $\Phi|_\Gamma = \Id$, $J|_\Gamma = I$, $g_2 = \Phi^* g_1$, $d_{\Phi^* A_1} \circ J = J \circ d_{A_2}$, and $Q_2 = J^{-1}(\Phi^* Q_1)J$.
+\end{theorem}
+
+Theorem~\ref{thm:const-trace} simultaneously covers Theorem~\ref{thm:q0} ($Q_j = 0$, $c_0 = \lambda = 0$), trace-free Hermitian potentials ($\tr Q_j \equiv 0$, $r \ge 2$, any real non-Dirichlet $\lambda$), and the smooth anisotropic connection and scalar Helmholtz equations $(d_{A_j}^{*_{g_j}} d_{A_j} - \lambda I)u = 0$ ($Q_j = 0$, $c_0 = 0$, any nonzero non-Dirichlet $\lambda \neq 0$, every rank $r \ge 1$).
+
+\begin{theorem}[Two-frequency one-patch uniqueness for unrestricted metrics, bundles, connections, and potentials]\label{thm:two-freq}
+Let $n \ge 3$ and $r \ge 1$, and let $(M_j, g_j, E_j, h_j, A_j, Q_j)$ ($j = 1, 2$) be arbitrary smooth geometric tuples with identified boundary patch $(\Gamma, E|_\Gamma)$. Let $\lambda_1, \lambda_2 \in \bR$ be two distinct real numbers outside $\sigma_D(L_{g_1,A_1,Q_1}) \cup \sigma_D(L_{g_2,A_2,Q_2})$. If
+\begin{equation}\label{eq:1.8}
+\Lambda_{g_1, A_1, Q_1, \lambda_k, \Gamma} = \Lambda_{g_2, A_2, Q_2, \lambda_k, \Gamma} \qquad \text{for both } k = 1, 2,
+\end{equation}
+then there exist a smooth diffeomorphism $\Phi : M_2 \to M_1$ and a smooth unitary bundle isomorphism $J : (E_2, h_2) \to \Phi^*(E_1, h_1)$ such that $\Phi|_\Gamma = \Id$, $J|_\Gamma = I$, $g_2 = \Phi^* g_1$, $d_{\Phi^* A_1} \circ J = J \circ d_{A_2}$, and $Q_2 = J^{-1}(\Phi^* Q_1)J$.
+\end{theorem}
+
+\begin{corollary}[Smooth anisotropic scalar Schr\"odinger, magnetic Schr\"odinger, and Helmholtz uniqueness]\label{cor:scalar}
+Let $n \ge 3$.
+\begin{enumerate}
+\item \emph{(Fixed-metric scalar and magnetic Schr\"odinger.)} Let $(M,g)$ be any compact connected smooth Riemannian $n$-manifold with nonempty smooth boundary, and $\Gamma \subseteq \partial M$ any nonempty open patch. Consider $(d + iA)^{*_g}(d + iA) + q - \lambda$ with $A \in \Omega^1(M;\bR)$, $q \in C^\infty(M;\bR)$, and real non-Dirichlet $\lambda$. Its single-frequency one-patch Dirichlet-to-Neumann measurements uniquely determine the magnetic field $dA$, the scalar potential $q$, and $A$ up to a smooth gauge map $J : M \to \Ugrp(1)$ with $J|_\Gamma = 1$ satisfying $A_2 = A_1 - i J^{-1} dJ$. (This implies $dA_2 = dA_1$. A global smooth real phase $\theta$ with $J = e^{-i\theta}$ exists precisely when the winding class of $J$ in $H^1(M; \bZ)$ vanishes; requiring $\theta|_\Gamma = 0$ gives the relative obstruction in $H^1(M, \Gamma; \bZ)$.) In particular, when $A = 0$, the local Dirichlet-to-Neumann form of $-\Delta_g + q - \lambda$ on $\Gamma$ uniquely determines $q \in C^\infty(M;\bR)$.
+\item \emph{(Unknown-metric smooth Helmholtz.)} Let two compact connected smooth Riemannian $n$-manifolds $(M_j, g_j)$ share an identified boundary patch $\Gamma$. Suppose their one-patch Dirichlet-to-Neumann forms for $-\Delta_{g_j} - \lambda$ are equal at a single real non-Dirichlet frequency $\lambda$. Then $(M_1, g_1)$ and $(M_2, g_2)$ are isometric via a smooth diffeomorphism fixing $\Gamma$.
+\item \emph{(Two-frequency unknown-metric scalar Schr\"odinger.)} Equality of the one-patch Dirichlet-to-Neumann forms of $-\Delta_{g_j} + q_j - \lambda_k$ at two distinct non-Dirichlet frequencies $\lambda_1 \neq \lambda_2$ uniquely determines $(M, g, q)$ up to a smooth diffeomorphism fixing $\Gamma$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For Part~(1), apply Theorem~\ref{thm:fixed-metric} with $r = 1$, the trivial line bundle $M \times \bC$, and the skew-Hermitian connection form $i A_j$. In this case the intertwining relation $d_{iA_1}(J u) = J d_{iA_2} u$ reads $iA_2 = iA_1 + J^{-1} dJ$, that is, $A_2 = A_1 - i J^{-1} dJ$. Part~(2) is Theorem~\ref{thm:const-trace} with $r = 1$, $A_j = 0$, $Q_j = 0$, and $c_0 = 0$. Part~(3) is Theorem~\ref{thm:two-freq} with $r = 1$ and $A_j = 0$.
+\end{proof}
+
+\begin{corollary}[Smooth real Euclidean vector bundles]\label{cor:real}
+The conclusions of Theorems~\ref{thm:q0}--\ref{thm:two-freq} hold for real smooth Euclidean vector bundles $(E_j^{\bR}, h_j^{\bR}) \to (M_j, g_j)$ of arbitrary rank $r \ge 1$ with smooth metric-compatible orthogonal connections $A_j$ and symmetric endomorphism potentials $Q_j$. The resulting bundle isomorphism is a smooth orthogonal isomorphism $J^{\bR} : (E_2^{\bR}, h_2^{\bR}) \to \Phi^*(E_1^{\bR}, h_1^{\bR})$ extending the given orthogonal identification on $\Gamma$.
+\end{corollary}
+
+\begin{proof}
+Complexify $(E_j^{\bR}, h_j^{\bR}, A_j, Q_j)$ to Hermitian bundles $(E_j, h_j, A_j, Q_j)$ with canonical complex conjugations $\tau_j$. Equality of the real boundary forms implies equality of the complexified sesquilinear forms on $\Gamma$. Theorems~\ref{thm:q0}--\ref{thm:two-freq} supply a diffeomorphism $\Phi : M_2 \to M_1$ and unitary bundle isomorphism $J : E_2 \to \Phi^* E_1$ extending the complexified identification on $\Gamma$. Because $A_1$ and $A_2$ are real connections, the conjugated map $\overline{J} := (\Phi^* \tau_1) \circ J \circ \tau_2$ also intertwines $A_2$ with $\Phi^* A_1$ over $\Phi$ and matches $J$ on $\Gamma$. So $J$ and $\overline{J}$ are both parallel for the induced connection on the homomorphism bundle, and they agree on $\Gamma$. Since $M_2$ is connected, parallel transport along paths starting on $\Gamma$ forces $\overline{J} = J$ throughout $M_2$. Hence $J$ preserves the real subbundles and restricts to the desired orthogonal isomorphism $J^{\bR}$.
+\end{proof}
+
+Corollary~\ref{cor:real} compares with~\cite[Theorem~1.1]{GK25} as follows. Suppose the ordinary covariant normal-derivative Dirichlet-to-Neumann maps agree on $\Gamma$. Their principal symbol $|\xi|_k$ then determines the boundary metric $k$, hence determines $dS_g$, so the density-valued forms~\eqref{eq:1.5} agree as well. Theorem~\ref{thm:q0} and Corollary~\ref{cor:real} therefore remove the real-analyticity assumption from~\cite{GK25}.
+
+\subsection{Historical Context and Proof Overview}\label{subsec:overview}
+
+Calder\'on's inverse conductivity problem~\cite{Cal80} was settled for smooth isotropic conductivities in Euclidean domains ($n \ge 3$) by Sylvester and Uhlmann~\cite{SU87}. In the anisotropic geometric setting, the goal is to recover a Riemannian manifold $(M, g)$ up to a boundary-fixing diffeomorphism. Lee and Uhlmann~\cite{LU89} proved boundary jet determination and real-analytic uniqueness. Lassas and Uhlmann~\cite{LU01} extended this to general real-analytic manifolds with local data. Lassas, Liimatainen, and Salo~\cite{LLS18} gave a recovery via Poisson embeddings on a real-analytic boundary patch $\Gamma$, which determines $M^\circ \cup \Gamma$.
+
+For vector bundles and connections, Albin, Guillarmou, Tzou, and Uhlmann~\cite{AGTU11} proved uniqueness from full Cauchy data on oriented surfaces with a fixed Hermitian bundle. In dimensions $n \ge 3$, Ceki\'c proved three uniqueness results. The first is for admissible Hermitian line bundles on CTA manifolds with injective transversal geodesic X-ray transform on functions and one-forms~\cite{Cek17}. The second is for smooth unitary Yang--Mills connections of arbitrary rank over a fixed smooth manifold, including recovery of nontrivial bundle topology from same-patch data~\cite[Theorem~1.3]{Cek20}. The third is for general $\GL(r, \bC)$ connections and possibly non-Hermitian matrix potentials on trivial bundles $M \times \bC^r$, from full boundary data on geometries conformal to subdomains of $\bR^2 \times M_0$~\cite[Theorem~1.1]{Cek24}. Gabdurakhmanov and Kokarev~\cite{GK25} proved joint recovery of the metric, Euclidean vector bundle, and compatible connection in the real-analytic category. For compact real-analytic manifolds with mutually identified real-analytic boundary and real-analytic scalar potentials, C\^arstea, Liimatainen, Lin, and Trad~\cite[Theorem~1.1]{CLLT26} recovered the interior together with $\Gamma$ up to diffeomorphism and conformal gauge. For constant potentials, the conformal factor can also be removed, by Case~1 of Proposition~\ref{prop:local-elim}.
+
+In the smooth ($C^\infty$) category for $n \ge 3$, global one-patch uniqueness is known in two cases. The first is scalar Riemannian metrics~\cite{Ope26a}; for this case,~\cite{CO26} gives a Lean~4 formalization of the Euclidean-extended unit-ball case and reports a formalization of the full scalar one-patch uniqueness theorem. The second is joint recovery of a metric and a smooth unitary connection on the fixed trivial rank-two bundle $M \times \bC^2$ at zero potential~\cite{Ope26b}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_calderon_mechanism.pdf}
+\caption{Geometric continuation mechanism across Sections~\ref{sec:boundary}--\ref{sec:global}. Left: after boundary jet determination (Section~\ref{sec:boundary}), attaching one common exterior cap $\overline{E}$ over a small ball in $\Gamma$ yields equal exterior Green matrices on $E \times E$ by collar-pullback Fredholm openness and non-coercive weak transmission on unknown manifolds $M_1, M_2$ (Section~\ref{sec:exterior}). Right: at a touching interior frontier point $p \in \partial W \cap N_2^\circ$, harmonic-frame conjugation annihilates indefinite $Q - \lambda I_r$ and uniform small-ball Poincar\'e invertibility drives arbitrary-rank continuation to local conformal equivalence (Sections~\ref{sec:frontier}--\ref{sec:moments}); elliptic trace unique continuation (Theorems~\ref{thm:q0}, \ref{thm:const-trace}) or curved-metric Schouten prolongation (Theorems~\ref{thm:fixed-metric}, \ref{thm:two-freq}) then forces $\omega \equiv 0$, advancing $W$ to all of $N_2^\circ$ and back to $M_2$ (Sections~\ref{sec:elim}--\ref{sec:global}).}
+\label{fig:mechanism}
+\end{figure}
+
+Going beyond~\cite{Ope26b} means handling arbitrary rank $r \ge 1$, topologically nontrivial bundles over unknown manifolds $M_j$, and indefinite smooth Hermitian potentials $Q_j$. This requires overcoming four structural obstacles (Figure~\ref{fig:mechanism}):
+
+\begin{enumerate}
+\item \textbf{Conformal--potential gauge at the boundary (Section~\ref{sec:boundary}).} Suppose both $g$ and $Q$ are unknown. A conformal change $\widehat{g} = e^{2u} g$ with $u = du = 0$ on $\Gamma$ then transforms the shifted potential $V = Q - \lambda I_r$ to $\widehat{V}_\lambda = e^{-2u}(Q - \lambda I_r - F^{-1}(\Delta_g F)I_r)$, where $F = e^{(n-2)u/2}$. It does not change the single-frequency boundary form. In Theorems~\ref{thm:q0}--\ref{thm:const-trace}, the fixed metric or the constant-trace assumption removes this ambiguity in the odd--even boundary symbol recursion. For Theorem~\ref{thm:two-freq}, we introduce a finite-order conformal log-determinant normalization on each manifold, independent of $\lambda$. Evaluating both frequencies $\lambda_1, \lambda_2$ under the same factor $e^{2u}$ recovers both normalized potentials $\widehat{V}_{\lambda_1}, \widehat{V}_{\lambda_2}$. Their difference is $(\lambda_2 - \lambda_1)e^{-2u}I_r$, and it determines every finite jet of $u$. No convergence of a formal power series is assumed.
+\item \textbf{Indefinite operators and distinct unknown manifolds on the exterior cap (Section~\ref{sec:exterior}).} In~\cite[Proposition~2.2]{Ope26b}, equality of exterior Green matrices relied on minimizing a strictly coercive energy functional on a single manifold $M$. For arbitrary smooth Hermitian $Q_j$ at a real non-Dirichlet frequency $\lambda$, two things change: the quadratic form can be indefinite, and $M_1, M_2$ are not identified beforehand. So we replace energy minimization by two tools. The first is collar-pullback $H_0^1 \to H^{-1}$ openness of Dirichlet invertibility on thin extensions $N_j = M_j \cup \overline{E}$. The second is a non-coercive $H_0^1$ weak-transmission argument, which needs neither positivity nor a prior identification of $M_1$ and $M_2$.
+\item \textbf{Arbitrary-rank harmonic-frame elimination of $Q - \lambda I_r$ and local continuation (Sections~\ref{sec:frontier}--\ref{sec:moments}).} Consider a touching interior frontier point of a maximal match. Local unitary frames exist there by local triviality. Compactness of the principal unitary frame bundle supplies the limiting fiber map, so no global trivialization is needed. Conjugating $L_{g_j,A_j,Q_j} - \lambda I_r$ by an invertible harmonic frame $F_j$ removes the zeroth-order term completely. This reduces the dilated operators to drift-only scalar-principal systems of rank $r$. Uniform small-ball Poincar\'e invertibility (Lemma~\ref{lem:small-ball}) replaces global coercivity on moving geodesic balls. We track every $r$-dependent matrix step with $V_0 = \{Z \in \bC^{r\times r} : \Reop\tr Z = 0\}$, including $r = 1$. With this bookkeeping, the two-variable continuation, shrinking-sphere transfer, and finite-type conformal-Killing prolongation of~\cite[Sections~3--6]{Ope26b} produce local conformal equivalence. They also give equality of the normalized harmonic-frame operators across the frontier.
+\item \textbf{Conformal-factor elimination and global completion (Sections~\ref{sec:elim}--\ref{sec:global}).} Comparing first- and zeroth-order terms of the normalized operators gives $J_{\loc} = e^{-\phi} F_1 F_2^{-1}$ and the conformal--potential identity $e^{2\omega}(Q_2 - \lambda I_r) = J_{\loc}^{-1}(Q_1 - \lambda I_r) J_{\loc} - e^{-\phi}(\Delta_{g_1} e^\phi)I_r$. In Theorems~\ref{thm:q0} and~\ref{thm:const-trace}, taking the normalized trace gives a smooth elliptic equation for $f - 1 = e^\phi - 1$. This equation forces $\omega \equiv 0$ by open-set unique continuation. In Theorems~\ref{thm:fixed-metric} and~\ref{thm:two-freq}, we prove a self-contained curved-metric finite-type ODE unique continuation theorem for local conformal self-diffeomorphisms via the Levi-Civita and Schouten tensor transformation laws. This forces the fixed-metric match (Theorem~\ref{thm:fixed-metric}) and the two single-frequency maps $T_1, T_2$ of a joint two-frequency match (Theorem~\ref{thm:two-freq}) to agree. Then $(\lambda_2 - \lambda_1)(e^{2\omega} - 1) = 0$ eliminates $\omega$. Every frontier step therefore gives a local isometry and a unitary bundle isomorphism. This enables global interior filling, boundary completion via the length metric and normal-collar parallel transport, and full recovery across all components of $\Gamma$.
+\end{enumerate}
+
+The fixed-separation continuation, shrinking-sphere geometry, and scalar angular coercivity engine follows~\cite[Sections~2--7]{Ope26b}. The new mathematical inputs proved here are six. First, the matrix potential stays in the boundary symbol recursion, with a finite-order two-frequency log-determinant normalization (Section~\ref{sec:boundary}). Second, collar-pullback Fredholm openness and non-coercive weak transmission work on distinct unknown manifolds (Section~\ref{sec:exterior}). Third, Dirichlet invertibility holds uniformly on small balls for indefinite potentials (Lemma~\ref{lem:small-ball}). Fourth, the matrix bookkeeping works in arbitrary rank, with $\frac{1}{r}\Reop\tr$ and $\dim_{\bR} V_0 = 2r^2 - 1$ (Sections~\ref{sec:frontier}--\ref{sec:moments}). Fifth, compactness of the principal unitary frame bundle replaces global trivializations (Sections~\ref{sec:frontier} and~\ref{sec:global}). Sixth, the conformal--potential identity~\eqref{eq:7.5} eliminates the conformal factor in all four regimes, via linear elliptic unique continuation and curved-metric Schouten prolongation (Section~\ref{sec:elim}).
+
+\section{Boundary Determination}\label{sec:boundary}
+
+Fix a relatively compact boundary chart in the measured patch $\Gamma$. Using the prescribed identification, choose the same boundary coordinates $z$ and the same unitary frame on the two sides. On each manifold take inward normal distance $s$ and extend the frame by parallel transport along the inward normal geodesics, so that
+\begin{equation}\label{eq:2.1}
+g = ds^2 + k_{ab}(s,z)\,dz^a dz^b, \qquad A_s = 0.
+\end{equation}
+All comparisons of boundary jets take place in these coordinates and frames, which are defined separately on each manifold using only the given identifications at $s = 0$. Write $m = n - 1$, denote $I_E$ by $I_r$ in local unitary frames, and set $V = Q - \lambda I_r$ for a fixed real spectral parameter $\lambda$. Throughout, $\Delta_g = \divop_g\nabla_g$.
+
+The symbol recursion follows the boundary factorization of~\cite{LU89}, its bundle version in~\cite[Section~3]{Cek20}, and the density convention of~\cite[Lemma~2.1]{Ope26a} and~\cite[Lemma~2.1]{Ope26b}. Here the matrix potential stays in the recursion; from the second normal derivative of the metric onward it leaves a single scalar ambiguity, which in the two-frequency problem is removed by normalizing the metric once for both spectral parameters.
+
+\subsection{Normal Derivatives in the Boundary Symbol}\label{subsec:symbol}
+
+\begin{lemma}[Boundary symbol]\label{lem:boundary-symbol}
+The local energy form determines the boundary metric and the complete left symbol of the outward covariant normal derivative map in~\eqref{eq:2.1}. For an integer $j \ge 1$, suppose two such forms agree and the normal derivatives of $k, A_{\tanop}, V$ of orders strictly less than $j, j-1, j-2$, respectively, agree as functions on the chart. Write $\delta$ for the difference of the two sets of coefficients at $s = 0$ and put
+\[
+T = \delta\partial_s^j k, \qquad B = \delta\partial_s^{j-1} A_{\tanop}, \qquad
+C = \begin{cases} 0, & j = 1, \\ \delta\partial_s^{j-2} V, & j \ge 2. \end{cases}
+\]
+Then for every tangential unit vector $v$,
+\begin{equation}\label{eq:2.2}
+\tfrac14\big(\tr_k T - T(v,v)\big)I_r - i B(v) + C = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\rho = (k^{ab}\xi_a\xi_b)^{1/2}$ for a nonzero real tangential covector $\xi$, where $(k^{ab}) = k^{-1}$. In the frame~\eqref{eq:2.1}, the shifted operator reads
+\[
+-\partial_s^2 - \alpha\partial_s + P_{\tanop} + V, \qquad
+\alpha = \tfrac12\tr(k^{-1}\partial_s k), \qquad
+P_{\tanop} = -(\det k)^{-1/2}(\partial_a + A_a)\big((\det k)^{1/2}k^{ab}(\partial_b + A_b)\big).
+\]
+With $D_z = -i\partial_z$, the tangential symbol of $P_{\tanop}$ has degree-two part $p_2 = \rho^2 I_r$, degree-one part $p_1$ consisting of a metric term and $-2ik^{ab}A_a\xi_b$, and degree-zero part $p_0$ built solely from the tangential coefficients and their tangential derivatives.
+
+The decaying factor has formal left symbol $b \sim \sum_{j \ge 0} b_{1-j}$, homogeneous of degree $1 - j$ in $\xi$, determined by
+\begin{equation}\label{eq:2.3}
+\begin{aligned}
+b_1 &= \rho I_r, \\
+b \mathbin{\#} b - \alpha b - \partial_s b &\sim p_2 + p_1 + p_0 + V, \\
+b \mathbin{\#} c &\sim \sum_\mu \frac{1}{\mu!}(\partial_\xi^\mu b)(D_z^\mu c).
+\end{aligned}
+\end{equation}
+These are the symbol equations for the ordered factors $(-\partial_s + \cB - \alpha)(\partial_s + \cB)$ with tangential symbol $b$ for $\cB$. The two principal multiplications at each new degree contribute $2\rho b_{1-j}$, determining every coefficient recursively without commuting any lower-order matrices.
+
+To see why the coefficients at $s = 0$ are read off from the local form even when the Dirichlet form has negative directions, fix $\xi \neq 0$ and take the boundary datum $e^{iz\cdot\xi/t}\chi(z)e$, with $t \downarrow 0$, $e$ a constant column, and $\chi$ smooth, supported in the chart, and equal to $1$ near the point of interest. Set $y = s/t$. After removing the oscillation, the formal action of $t\cB$ on amplitudes is
+\begin{equation}\label{eq:2.4}
+\cB_t \sim \sum_{j,\mu,\ell} \frac{t^{j + |\mu| + \ell} y^\ell}{\mu!\,\ell!} (\partial_s^\ell \partial_\xi^\mu b_{1-j})(0, z, \xi) D_z^\mu,
+\end{equation}
+where $j, \ell \ge 0$ and $\mu$ runs over tangential multi-indices. By the product rule, its formal composition implements~\eqref{eq:2.3}. Differentiation in $y$ implements $t\partial_s$. Hence $(-\partial_y + \cB_t - t\alpha(ty, z))(\partial_y + \cB_t)$ agrees to all orders with the Taylor expansion of the shifted operator, multiplied by $t^2$ and conjugated by the oscillation.
+
+Solve $(\partial_y + \cB_t)\sum_{\ell=0}^N t^\ell a_\ell = 0$ through order $N$. With $\rho_0 = \rho(0, z, \xi)$, the leading term is $a_0 = e^{-y\rho_0}\chi e$. At each higher order, one solves $(\partial_y + \rho_0)a_\ell$ equal to minus the already determined terms, with $a_\ell(0, z) = 0$. Every amplitude is $e^{-y\rho_0}$ times a polynomial in $y$ whose coefficients are smooth and supported in the same compact chart. Multiply this finite sum by the oscillation and by a fixed normal cutoff equal to $1$ near $s = 0$. The result matches the prescribed boundary datum. Now fix an integer $k_0 \ge 0$. The residual under the shifted operator is $O(t^{N-1-k_0})$ in $H^{k_0}$. Four facts give this bound. First, the scaled equation vanishes through order $N$. Second, Taylor remainders carry $t^{N+1}$ times polynomials in $y$, against uniform exponential decay. Third, each derivative costs at most $t^{-1}$. Fourth, derivatives of the normal cutoff are exponentially small. By elliptic regularity and zero-Dirichlet invertibility~\cite{Tay11}, the correction obeys the same bound in $H^{k_0+2}$. Pick $k_0 + 2 > 1 + n/2$, so that $H^{k_0+2}$ controls the first derivative by Sobolev embedding. Then take $N$ arbitrarily large. This makes the error in the first derivative smaller than any prescribed power of $t$.
+
+At the boundary, the outward covariant derivative is $-\partial_s$. By~\eqref{eq:2.4} and the boundary conditions of the amplitudes, its expansion where $\chi = 1$ (after removing the oscillation) has terms $t^{j-1} b_{1-j}(0, z, \xi)e$. The energy form measures this derivative multiplied by the surface density; its leading symbol relative to coordinate density is $(\det k)^{1/2}\rho I_r$. Squaring the scalar factor recovers the quadratic form of $H = (\det k)k^{-1}$. Since $\det H = (\det k)^{m-1}$ and $m \ge 2$, this determines $k = (\det H)^{1/(m-1)} H^{-1}$ on the boundary. Dividing by the common density and varying $e$ recovers every symbol term of the ordinary normal derivative map.
+
+At degree one in the second line of~\eqref{eq:2.3},
+\[
+2\rho b_0 = p_1 + \alpha\rho I_r + (\partial_s \rho)I_r - \sum_a (\partial_{\xi_a}\rho)(D_{z^a}\rho)I_r.
+\]
+Put $v = k^{-1}\xi/\rho$. Because $\partial_s\rho = -(\rho/2)(\partial_s k)(v,v)$, the terms in $b_0$ carrying the first new jets are $\frac14(\tr_k\partial_s k - (\partial_s k)(v,v))I_r - i A_{\tanop}(v)$. At the next step, $V$ enters $b_{-1}$ with factor $1/(2\rho)$. For every $j \ge 2$, the only differentiation raising the normal order of an earlier symbol is $\partial_s b_{2-j}/(2\rho)$. Every leftover product after isolating $2\rho b_{1-j}$ uses only earlier symbols and tangential derivatives, and differentiating a multiplier, a raised index, or $v$ in the prior top-jet term also contributes only lower normal jets. Induction gives
+\[
+(2\rho)^{j-1}\delta b_{1-j} = \tfrac14\big(\tr_k T - T(v,v)\big)I_r - i B(v) + C.
+\]
+Because the subtracted lower jets match on the chart, their tangential derivatives match too, proving~\eqref{eq:2.2}.
+\end{proof}
+
+Replacing $v$ by $-v$ in~\eqref{eq:2.2} first gives $B = 0$. The even part shows that $T(v,v)$ is constant on the unit sphere, so polarization gives a scalar function $\theta$ on the patch satisfying
+\begin{equation}\label{eq:2.5}
+T = \theta k, \qquad C = -\tfrac{m-1}{4}\theta I_r.
+\end{equation}
+For $j = 1$, the convention $C = 0$ forces $\theta = 0$.
+
+\subsection{A Common Normalization for Two Spectral Parameters}\label{subsec:norm}
+
+The next finite-order construction implements the normal trace condition of~\cite[(3.11)]{Cek20} via the logarithm of the tangential determinant.
+
+\begin{lemma}[Finite normalization]\label{lem:finite-norm}
+Given an integer $K \ge 2$ and a boundary point in the chart, there exists a smooth real function $u$ on the manifold with $u = 0$ and $du = 0$ on $\partial M$ such that, in boundary normal coordinates $(z, \widehat{s})$ of $\widehat{g} = e^{2u} g$, near the point,
+\begin{equation}\label{eq:2.6}
+\partial_{\widehat{s}}^j \log\det \widehat{k}(0, z) = 0 \qquad (2 \le j \le K).
+\end{equation}
+The function $u$ depends only on the metric and chart. Setting $F = e^{(n-2)u/2}$, for each $\lambda$ the metric $\widehat{g}$, unchanged connection $A$, and shifted potential
+\begin{equation}\label{eq:2.7}
+\widehat{V}_\lambda = e^{-2u}\big(Q - \lambda I_r - F^{-1}(\Delta_g F)I_r\big)
+\end{equation}
+produce the original boundary form and preserve zero-Dirichlet invertibility.
+\end{lemma}
+
+\begin{proof}
+Work inductively in the normal coordinates of the current metric. At step $j$, rescale by $e^{2w}$, where $w = a(z)s^j/j!$ near the point. Multiply by smooth cutoffs in the chart and collar, so that $w$ is global with zero boundary value and differential. Let $(Z(z,\sigma), S(z,\sigma))$ be the new inward unit normal geodesics, written in the old coordinates. They start at the point $(z, 0)$ with velocity $(0, 1)$. The difference of the two Christoffel tensors is $O(s^{j-1})$. Since $S = O(\sigma)$ and velocities stay bounded, this difference contributes $O(\sigma^{j-1})$ to the new geodesic equation. Now subtract the old geodesic equation for $(z, \sigma)$. The remaining difference on the right-hand side is bounded by a constant times the differences in positions and velocities. Integration gives velocity error $O(\sigma^j)$ and position error $O(\sigma^{j+1})$. Finally, tangential differentiation preserves the position estimate. This follows from smoothness and Taylor expansion in $\sigma$, because every lower Taylor coefficient vanishes on the chart.
+
+Pulling back the tangential metric along these geodesics therefore gives
+\[
+k_{\newsub}(\sigma, z) = k(\sigma, z) + 2 a(z)\frac{\sigma^j}{j!}k(0, z) + O(\sigma^{j+1}).
+\]
+The $j$-th derivative of the log determinant shifts by $2 m a$, while all lower derivatives stay unchanged. Choosing $a = -(2m)^{-1}\partial_s^j\log\det k(0, z)$ and iterating for $j = 2, \dots, K$ on shrinking chart neighborhoods gives~\eqref{eq:2.6}. The accumulated exponent $u$ is a finite sum of global smooth functions and does not depend on $\lambda$.
+
+For any smooth section $v$, the conformal Laplacian formula and the product rule give
+\begin{equation}\label{eq:2.8}
+\begin{aligned}
+e^{2u}\Delta_{\widehat{g}, A} v &= \Delta_{g, A} v + 2 F^{-1} g^{ab}(\partial_a F)(d_A v)_b, \\
+-\Delta_{\widehat{g}, A} + \widehat{V}_\lambda &= e^{-2u} F^{-1}(-\Delta_{g, A} + Q - \lambda I_r)F,
+\end{aligned}
+\end{equation}
+where the first line contracts cotangent indices linearly on the vector-valued factor $d_A v$. Multiplication by $F$ and $F^{-1}$ preserves zero boundary trace, so the Dirichlet kernels correspond and invertibility follows from elliptic Fredholm theory. A solution for the original operator becomes a solution for the transformed operator upon multiplying by $F^{-1}$. Because $F = 1$ and $dF = 0$ on $\partial M$, both the unit normal and the surface density stay unchanged, preserving the boundary form.
+\end{proof}
+
+\subsection{Recovery in the Original Gauges}\label{subsec:orig-gauges}
+
+\begin{proposition}[Full boundary jets]\label{prop:full-jets}
+Under the hypotheses of any of Theorems~\ref{thm:q0}--\ref{thm:two-freq}, the complete Taylor jets of the original metrics, connection matrices, and potentials agree on $\Gamma$ in the respective coordinates and frames~\eqref{eq:2.1}.
+\end{proposition}
+
+\begin{proof}
+In Theorems~\ref{thm:q0} and~\ref{thm:const-trace}, the normalized trace of $Q$ is the same constant on both manifolds. So $\tr C = 0$ in~\eqref{eq:2.5} at every order, including the values of $V$ themselves. In Theorem~\ref{thm:fixed-metric}, the base metric is fixed, so $T = 0$ at every order. In each case,~\eqref{eq:2.5} and the odd part of~\eqref{eq:2.2} give equality of the next jets. Induction, together with tangential differentiation, then proves the claim.
+
+For Theorem~\ref{thm:two-freq}, fix any $N \ge 2$. Apply Lemma~\ref{lem:finite-norm} with $K = N + 2$ separately to each metric. On a given manifold, keep the same transformed normal coordinates and parallel frame for both frequencies. The boundary forms remain equal at each frequency. Now consider step $j \ge 2$. Equality of lower jets and~\eqref{eq:2.6} give $\tr_{\widehat{k}} T = 0$. The reason is that, in the $j$-th normal derivative of $\log\det\widehat{k}$, the only term involving the $j$-th metric derivative is its trace. Hence~\eqref{eq:2.5} forces $T = C = 0$. Start from the principal symbol and $j = 1$. Then Lemma~\ref{lem:boundary-symbol} yields, at each frequency, equality of transformed metric jets through $N + 2$, connection jets through $N + 1$, and shifted potential jets through $N$.
+
+In these transformed normal coordinates and frames, on each side,
+\begin{equation}\label{eq:2.9}
+\widehat{V}_{\lambda_1} - \widehat{V}_{\lambda_2} = (\lambda_2 - \lambda_1)e^{-2u} I_r.
+\end{equation}
+Because $\lambda_1 \neq \lambda_2$, the two conformal exponents have identical jets through order $N$ in their respective transformed coordinates. Thus $g = e^{-2u}\widehat{g}$ has matching jets through order $N$, the geometric connection is unchanged, and~\eqref{eq:2.7} gives matching jets of $Q$ through order $N - 2$ (losing two derivatives from $\Delta_g F$).
+
+Now return to the original normal coordinates and original normal-parallel frames. The coordinate change solves the geodesic equation of $g$ with initial data the identified boundary coordinates and the inward $g$-unit normal. The frame change solves parallel transport along those geodesics, with initial value $I_r$. Differentiation of these ODEs shows that every prescribed finite jet of both changes is determined by finitely many jets of $g$ and $A$. Likewise, tensor pullback and connection gauge transformation require only finitely many derivatives at each fixed order. So, for a given order, we choose $N$ large enough. This proves equality of jets in the original gauges, independent of $N$. The argument never claims convergence of a Taylor series.
+\end{proof}
+
+\section{Exterior Sources and a Common Interior Identification}\label{sec:exterior}
+
+Let $\cS$ denote the set of measured spectral parameters: one real number in Theorems~\ref{thm:q0}--\ref{thm:const-trace}, and two distinct real numbers in Theorem~\ref{thm:two-freq}. We attach one common exterior cap and use all measurements on the same identification domain. The construction draws on the source-to-solution framework of~\cite[Appendix~A, Propositions~A.6--A.7]{LLS18} and extends~\cite[Section~2]{Ope26a} and~\cite[Section~2]{Ope26b} to manifolds of possibly different topology and indefinite shifted Dirichlet forms.
+
+\subsection{Extension and Non-Coercive Weak Transmission}\label{subsec:transmission}
+
+\begin{lemma}[Common cap]\label{lem:common-cap}
+There exist compact connected smooth extensions $N_j$ of $M_j$ with nonempty smooth boundary, extensions of the Hermitian bundles and coefficients, and an identified connected open exterior cap $E \subset N_j^\circ$ on which the extended data agree. They can be chosen so that, for every $\lambda \in \cS$, both extended shifted Dirichlet operators are invertible. In Theorem~\ref{thm:fixed-metric}, the extensions share the same base and metric. If the original potentials vanish or share a common constant normalized trace, the extensions preserve that condition.
+\end{lemma}
+
+\begin{proof}
+In a boundary chart as in Section~\ref{sec:boundary}, choose a smooth nonnegative bump $b$ supported in a closed coordinate ball compactly contained in the chart, with positivity set $P$ equal to its interior. Extend the first-side coefficients smoothly to a short negative collar in~\eqref{eq:2.1}, keeping the metric positive definite, the frame unitary, and the connection matrices skew-Hermitian. Extend the potential as a Hermitian matrix (extending only its trace-free part when the trace is prescribed, and extending by zero if both potentials vanish). Attach the identical exterior coefficients on the second side. By Proposition~\ref{prop:full-jets}, the pasted fields match to all orders across $s = 0$ near $\supp b$ and are therefore smooth there. Extend the bundle in the collar frame while keeping the original transition functions on interior overlaps; this needs a trivialization only on the collar chart.
+
+For small $\varepsilon > 0$, push the boundary inside this chart out to $s = -\varepsilon b(z)$ while leaving the rest fixed. The added open cap is
+\begin{equation}\label{eq:3.1}
+E = \{(z, s) : z \in P,\; -\varepsilon b(z) < s < 0\}.
+\end{equation}
+The new boundary graph is smooth also where $b$ vanishes, and the interface $P$ sits inside $N_j^\circ$. In the fixed-metric case, use the same collar and metric extension on both sides.
+
+We now prove simultaneous invertibility before fixing $\varepsilon$. Take $\chi$ with $\chi = 1$ near $0$ and with support inside the collar. Map each original manifold diffeomorphically onto its extension by $(z, s) \mapsto (z, s - \varepsilon b(z)\chi(s))$ in the collar and by the identity elsewhere. For small $\varepsilon$, the $s$-derivative of the new normal coordinate is strictly positive. Lift this map by the collar frame, and by the identity off the chart. The pulled-back Dirichlet forms define bounded maps $T_{j, \lambda, \varepsilon} : H_0^1(M_j; E_j) \to H^{-1}(M_j; E_j)$ in the fixed original Sobolev norms. In each chart, all coefficients and volume densities converge smoothly to their values at $\varepsilon = 0$. So Cauchy--Schwarz gives
+\begin{equation}\label{eq:3.2}
+\big\|T_{j, \lambda, \varepsilon} - T_{j, \lambda, 0}\big\|_{H_0^1 \to H^{-1}} \longrightarrow 0.
+\end{equation}
+At $\varepsilon = 0$, the map $T_{j, \lambda, 0}$ is invertible. To see this, add a large positive multiple of the $L^2$ inner product. This makes the form coercive, by boundedness of the lower-order coefficients and ellipticity on a finite chart cover. The added $L^2$ term is compact from $H_0^1$ to $H^{-1}$ by the compact Sobolev embedding. Thus $T_{j, \lambda, 0}$ has Fredholm index zero. Its kernel is trivial by elliptic regularity and the non-Dirichlet hypothesis. In Theorem~\ref{thm:q0} this is direct, because a zero-energy section is parallel with zero boundary trace. Finally, invertibility is open in the operator norm~\eqref{eq:3.2}. So one sufficiently small $\varepsilon > 0$ works for both manifolds and every $\lambda \in \cS$.
+\end{proof}
+
+Denote $L_{j, \lambda} = -\Delta_{g_j, A_j} + Q_j - \lambda I_r$ also on $N_j$, and write $R_{j, \lambda}$ for its zero-Dirichlet inverse. Define the Green kernel $G_{j, \lambda}(x, y)$ against metric volume as a homomorphism from the fiber at $y$ to the fiber at $x$.
+
+\begin{proposition}[Exterior Green data]\label{prop:ext-green}
+For every $\lambda \in \cS$ and every smooth section $f$ compactly supported in $E$, the solutions $R_{j, \lambda} f$ agree on $E$. In particular,
+\begin{equation}\label{eq:3.3}
+\begin{aligned}
+G_{1, \lambda}(x, y) &= G_{2, \lambda}(x, y) && (x, y \in E,\; x \neq y), \\
+G_{j, \lambda}(x, y) &= G_{j, \lambda}(y, x)^* && (x, y \in N_j^\circ,\; x \neq y).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $w_1 = R_{1, \lambda} f$. Its trace $a$ on $\partial M_1$ is smooth and supported in $\supp b \Subset \Gamma$, because $\partial M_1$ and $\partial N_1$ agree where $b = 0$. On $M_1$, $w_1$ solves the homogeneous equation with trace $a$. Let $u_2$ solve the homogeneous problem on $M_2$ with the same trace $a$, and define $w$ on $N_2$ to equal $u_2$ on $M_2$ and $w_1$ on $E$.
+
+First we check that $w \in H_0^1(N_2; E_2)$. Multiply $w_1$ by a cutoff that equals $1$ near $\overline{E}$ and is supported inside the chart and collar. In the common collar coordinates and frame, transport this product to the second collar, and extend it by zero outside. The transported section has zero trace on $\partial N_2$ and trace $a$ on $\partial M_2$. On $M_2$, subtract this transported section from $u_2$. The difference has zero trace on $\partial M_2$. So, by approximation with compactly supported smooth sections, extending the difference by zero gives an $H_0^1$ section on $N_2$. Thus $w \in H_0^1(N_2; E_2)$. This step needs no boundary regularity of $E$ as a standalone domain.
+
+Now take any smooth test section compactly supported in $N_2^\circ$, and transport its collar part back to $N_1$ using the same cutoff. The two tests agree on $E$ and have the same trace supported in $\supp b$ on $\partial M_j$. In the weak equations, the integrals over $E$ match because the coefficients, solutions, and tests agree on $E$. The two interior form pairings equal the measured boundary pairings of $a$ against the common test trace, because replacing an interior test by the homogeneous solution with the same trace changes the pairing by zero. By hypothesis on $\Gamma$, these pairings agree (equivalently, the covariant normal flux densities across $P$ match with opposite signs). Hence the full second-side form pairing of $w$ equals the pairing of $f$ with the test, and uniqueness from Lemma~\ref{lem:common-cap} gives $w = R_{2, \lambda} f$.
+
+Varying $f$ identifies the distribution kernels on $E \times E$. The densities also coincide there. Interior elliptic regularity upgrades this to pointwise equality off the diagonal. Each Dirichlet realization is self-adjoint, because $A_j$ is unitary, $Q_j$ is Hermitian, and $\lambda \in \bR$. Its inverse is therefore self-adjoint too. This gives the second identity in~\eqref{eq:3.3}.
+\end{proof}
+
+\subsection{Evaluation and Finite Jets}\label{subsec:eval}
+
+Fix a nonempty open set $U_0 \Subset E$. For $f \in C_c^\infty(U_0; \bC^r)$ in the common frame, define
+\begin{equation}\label{eq:3.4}
+w_{j, \lambda, f} = R_{j, \lambda} f, \qquad I_{j, \lambda}(p) f = w_{j, \lambda, f}(p).
+\end{equation}
+When $\lambda$ is fixed we suppress it and call a section harmonic on an open set if it solves the corresponding homogeneous shifted equation there.
+
+Throughout this paper we use open-set unique continuation for smooth systems with a real scalar elliptic principal part, and for their transposes. The argument starts locally: one sums the scalar strict-weight Carleman estimate over components. The conjugated first- and zero-order terms have squared norm at most $C(\|\nabla v\|_2^2 + (1 + \tau^2)\|v\|_2^2)$. For large $\tau$ they are absorbed into the $\tau$ and $\tau^3$ weights~\cite[Chapter~XXVIII]{Hor85},~\cite[Sections~2.1 and~3.2]{Ope26b}. Specifically, work on a small coordinate annulus with radial coordinate $s_{\rad}$. For large $p > 0$, the weight $s_{\rad}^{-p}$ has a unit normal Hessian containing $p(p+1)s_{\rad}^{-p-2}\|ds_{\rad}\|_g^2$. The other terms have size $O(p s_{\rad}^{-p-2})$, so the first term dominates for large $p$. Hence the strict weight condition holds uniformly. Now take a solution that vanishes on the inner ball. Apply a radial cutoff inside that ball and near the outer sphere, with a finite partition of unity to absorb the first-order commutators. The inner cutoff then contributes nothing. The outer cutoff carries strictly smaller weight than any fixed intermediate subannulus. Sending $\tau \to \infty$ forces vanishing on that subannulus. Chaining overlapping charts then propagates vanishing across connected open sets. Finally, consider boundary Cauchy uniqueness with zero trace and zero covariant normal derivative on an open patch. Extend the coefficients smoothly, and extend the section by zero. By Green's formula this gives a distributional solution across the patch. Interior regularity and the same continuation argument then give vanishing.
+
+\begin{lemma}[Values and harmonic two-jets]\label{lem:eval-jets}
+For each $j$ and each $\lambda \in \cS$, the evaluation~\eqref{eq:3.4} is surjective at every interior point, and at any two distinct interior points simultaneous evaluation maps onto the direct sum of the two fibers. At any $p \in N_j^\circ \setminus \overline{U_0}$, the two-jets of the sections~\eqref{eq:3.4} fill the space of all two-jets obeying $L_{j, \lambda} w(p) = 0$; in particular, value and first derivatives can be prescribed arbitrarily in any local frame. For each fixed $f$, evaluation extends continuously to $\partial N_j$ with value zero.
+\end{lemma}
+
+\begin{proof}
+Smooth Dirichlet regularity gives the boundary statement. Following the point-distribution argument of~\cite[Lemma~2.3]{Ope26b} (suppressing $j, \lambda$), represent a complex-linear functional on the values or jets by a dual-bundle distribution $T$ supported at the one or two points in question. If $T$ annihilates every source solution, define the interior distribution $v$ by
+\[
+\langle v, \psi \rangle = \langle T, R\psi \rangle \qquad (\psi \in C_c^\infty(N^\circ; E_j))
+\]
+using the dual bundle and densities. Then $L^t v = T$ (since $R L\psi = \psi$ on $C_c^\infty(N^\circ; E_j)$) and $v = 0$ on $U_0$. Outside the support of $T$, $v$ is smooth by elliptic regularity. Removing finitely many points leaves $N^\circ$ connected (paths detour in punctured coordinate balls), so unique continuation from $U_0$ confines $\supp v$ to those points.
+
+At each point, any nonzero point-supported distribution is a finite sum of delta derivatives. If its top order is $k$, applying $L^t$ yields order exactly $k + 2$, multiplying its top vector polynomial by a nonzero scalar quadratic polynomial, which is injective. Hence an annihilator of values alone vanishes, including for two points. For a two-jet annihilator at $p$, $v$ must be a dual vector times $\delta_p$, so $T$ acts on $w$ by a dual vector applied to $Lw(p)$. Conversely, every such functional vanishes on source solutions since the sources avoid $p$. Finite-dimensional duality proves the jet claim, and the scalar principal symbol lets one adjust the Hessian trace to satisfy the equation for arbitrary value and first derivatives.
+\end{proof}
+
+\subsection{The Maximal Match}\label{subsec:max-match}
+
+A \emph{match} consists of three pieces of data: a connected open set $W \subset N_2^\circ$ containing $E$, a smooth local isometry $\Phi : W \to N_1^\circ$, and a smooth unitary bundle identification $J : E_2|_W \to \Phi^* E_1$. Both $\Phi$ and $J$ must equal the prescribed identities on $E$, and they must satisfy
+\begin{equation}\label{eq:3.5}
+\begin{aligned}
+d_{\Phi^* A_1}(J u) &= J d_{A_2} u, \qquad (\Phi^* Q_1) J = J Q_2, \\
+J(p) I_{2, \lambda}(p) &= I_{1, \lambda}(\Phi(p)) \qquad (p \in W,\; \lambda \in \cS).
+\end{aligned}
+\end{equation}
+In Theorem~\ref{thm:fixed-metric}, require also that $\Phi = \Id_W$ on the common extended base. In Theorem~\ref{thm:two-freq}, require the same pair $(\Phi, J)$ to satisfy~\eqref{eq:3.5} at both frequencies. Proposition~\ref{prop:ext-green} gives a match on $E$ in every setting.
+
+\begin{lemma}[Maximal match and Green identity, adapted from {\cite[Lemma~2.4]{Ope26b}}]\label{lem:max-match}
+All matches agree on their overlaps and assemble into a unique maximal match $(\Phi, J)$ on a connected open set $W$. The base map $\Phi$ is injective, and for every $\lambda \in \cS$ and distinct $p, q \in W$,
+\begin{equation}\label{eq:3.6}
+G_{1, \lambda}(\Phi(p), \Phi(q)) = J(p) G_{2, \lambda}(p, q) J(q)^*.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $\lambda \in \cS$. Two distinct candidate images of a point would impose an invertible linear relation between evaluations at two distinct points of $N_1^\circ$, contradicting Lemma~\ref{lem:eval-jets}. Once the image point is fixed, surjectivity of $I_{2, \lambda}$ determines $J$. The same two-point argument on $N_2^\circ$ proves injectivity of $\Phi$. Matches therefore agree even on overlap components disjoint from $E$, and gluing them on the union of their domains (connected because every domain contains $E$) preserves~\eqref{eq:3.5} at every $\lambda \in \cS$.
+
+Fix $p \in W$ and $\lambda \in \cS$. Test the evaluation identity against sources in $U_0$. With the common source density and the identity on $E$, this yields~\eqref{eq:3.6} for $q \in U_0 \setminus \{p\}$. Now take adjoints and apply~\eqref{eq:3.3}. The resulting columns in $q$, identified by $\Phi$ and $J$, solve the same homogeneous shifted equation on $W \setminus \{p\}$. Here~\eqref{eq:3.5} and the injectivity of $\Phi$ exclude extra poles. Since $W \setminus \{p\}$ is connected, unique continuation extends~\eqref{eq:3.6} across all of $W \setminus \{p\}$ for each $\lambda \in \cS$.
+\end{proof}
+
+\section{Frontier Contact Coordinates, Harmonic Frames, and Spatial Dilation}\label{sec:frontier}
+
+We now turn to interior continuation of the maximal match $(\Phi, J)$ on $W \subset N_2^\circ$. Throughout Sections~\ref{sec:frontier}--\ref{sec:moments}, fix a single real non-Dirichlet spectral parameter $\lambda$ (in Theorem~\ref{thm:two-freq}, the local continuation engine of Sections~\ref{sec:frontier}--\ref{sec:moments} is applied separately at $\lambda_1$ and $\lambda_2$ starting from the same frontier point of the joint maximal match). Write
+\begin{equation}\label{eq:4.1}
+L_{j, \lambda} := d_{A_j}^{*_{g_j}} d_{A_j} + V_j, \qquad V_j := Q_j - \lambda I_r \in C^\infty(N_j; \End_{\Herm}(E_j)) \qquad (j = 1, 2),
+\end{equation}
+and let $G_j = G_{j, \lambda}$ be the Dirichlet Green matrix of $L_{j, \lambda}$ on $N_j$ against $dV_{g_j}$. From Section~\ref{sec:exterior}, $G_j(x, y) = G_j(y, x)^*$, $G_1 = G_2$ off the diagonal in $E \times E$, and on $W \times W \setminus \diag$,
+\begin{equation}\label{eq:4.2}
+G_1(\Phi(p), \Phi(q)) = J(p) G_2(p, q) J(q)^*.
+\end{equation}
+Write $I_j(p)f := (L_{j, \lambda, D}^{-1} f)(p)$ for $f \in C_c^\infty(U_0; \bC^r)$.
+
+The first proposition constructs local contact coordinates, local unitary frames, and harmonic frames at an interior frontier point of $W$. Unlike the globally trivial rank-two zero-potential setting of~\cite[Proposition~2.5]{Ope26b}, the bundles $(E_j, h_j)$ have arbitrary rank $r \ge 1$ and possibly nontrivial topology over distinct unknown manifolds $M_1, M_2$, while $V_j = Q_j - \lambda I_r$ may be indefinite. Compactness of the principal unitary frame bundle replaces global trivializations, and conjugation by a source-solution harmonic frame removes $V_j$ completely.
+
+\begin{proposition}[Frontier contact data on unknown manifolds and nontrivial bundles]\label{prop:frontier}
+Suppose the maximal domain $W \subset N_2^\circ$ has a nonempty interior frontier $\partial W \cap N_2^\circ$. Then there exist a frontier point $p \in \partial W \cap N_2^\circ$, an interior partner $q \in N_1^\circ$, coordinate charts around $p$ and $q$ both onto an open neighborhood $\Omega$ of $0 \in \bR^n$, and smooth local unitary frames of $(E_1, h_1)$ and $(E_2, h_2)$ over these charts with the following properties:
+\begin{enumerate}
+\item Both chart domains avoid $\overline{U_0}$. In these charts, $\Phi$ is the coordinate identity on its domain in $\Omega$, and that domain contains a one-sided smooth graph region $\{x \in \Omega : x_n < \kappa(x')\}$, where $\kappa$ is smooth with $\kappa(0) = 0$ and $d\kappa(0) = 0$.
+\item In the chosen local unitary frames, the bundle map $J$ equals $I_r$ on the matched region; $g_1, g_2$, $A_1, A_2$, $Q_1, Q_2$ (hence $V_1, V_2$), and $G_1, G_2$ agree on the matched region (off the diagonal for $G_1, G_2$), and $g_1(0) = g_2(0) = I_n$.
+\item There exist invertible $r \times r$ matrix-valued functions $F_j$ on $\Omega$ whose columns are corresponding source solutions of $L_{j, \lambda} u = 0$ (in the local unitary frames). Conjugation by $F_j$ removes the zeroth-order potential:
+\begin{equation}\label{eq:4.3}
+F_j^{-1} L_{j, \lambda}(F_j v) = -\Delta_{g_j} v - 2 g_j^{ab} C_{j, a} \partial_b v, \qquad C_j := F_j^{-1}(d F_j + A_j F_j),
+\end{equation}
+with $\Delta_{g_j} = \divop_{g_j} \nabla_{g_j}$. In these harmonic frames $F_j$, there are $n$ corresponding $r \times r$ matrix-valued harmonic functions $X_j^1, \dots, X_j^n$ obeying
+\begin{equation}\label{eq:4.4}
+\frac{1}{r}\Reop\tr X_j^l(x) = x^l, \qquad X_j^l(0) = 0, \qquad \partial_i X_j^l(0) = \delta_i^l I_r \qquad (1 \le l \le n).
+\end{equation}
+\item There are finitely many further corresponding harmonic-frame column functions with zero value and zero gradient at $0$ whose Hessians at $0$ span the complex vector space of symmetric $\bC^r$-valued tensors $H_{ij} = H_{ji} \in \bC^r$ with $\sum_{i=1}^n H_{ii} = 0$. All paired functions in~(3) and~(4), including $F_j$, agree on the matched region and have identical full Taylor jets at $0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Pick a coordinate ball $B_c \Subset N_2^\circ$ centered at a point of $\partial W \cap N_2^\circ$, take $x_c \in W \cap B_c$ at Euclidean distance less than one-third the radius of $B_c$ from its center, and let $p \in \partial W \cap B_c$ minimize Euclidean distance from $x_c$ to $B_c \setminus W$. The closed ball centered at $x_c$ of radius $|p - x_c|$ lies inside $B_c$, its interior lies in $W$, and its boundary supplies a smooth touching sphere at $p$ separating the matched side from $p$. (In Theorem~\ref{thm:two-freq}, this touching ball and frontier point $p \in N_2^\circ$ are fixed first, before picking $\lambda_1$ or $\lambda_2$.)
+
+To obtain a limiting partner and unitary fiber map without global trivializations, fix a smooth local unitary frame of $(E_2, h_2)$ on a small compact neighborhood $\overline{B}_2 \subset N_2^\circ$ of $p$, identifying $E_2|_x \cong \bC^r$ isometrically on $\overline{B}_2$. For any sequence $p_k \in W \cap \overline{B}_2$ with $p_k \to p$, the unitary maps $J(p_k) : \bC^r \to E_1|_{\Phi(p_k)}$ lie in the compact smooth principal unitary frame bundle $\Ugrp(E_1) \to N_1$ (whose base $N_1$ and fiber $\Ugrp(r)$ are compact). Along a subsequence, $\Phi(p_k) \to q \in N_1$ and $J(p_k) \to J_0 \in \Ugrp(E_2|_p, E_1|_q)$. Since every source solution $w_{j, f} = L_{j, \lambda, D}^{-1} f$ is smooth up to $\partial N_j$, passing to the limit in $J(p_k) I_2(p_k) f = I_1(\Phi(p_k)) f$ yields
+\begin{equation}\label{eq:4.5}
+J_0 I_2(p) = I_1(q).
+\end{equation}
+By Lemma~\ref{lem:eval-jets}, $I_2(p)$ maps onto $E_2|_p$, while $I_1$ vanishes on $\partial N_1$. Hence $q \in N_1^\circ$. Next, suppose there were two distinct subsequential limits $q \neq q'$ in $N_1^\circ$. Then~\eqref{eq:4.5} would force a nonzero linear relation between $I_1(q)$ and $I_1(q')$. This contradicts two-point surjectivity in Lemma~\ref{lem:eval-jets}. Surjectivity of $I_2(p)$ then determines $J_0$ uniquely. So the full limits $\lim_{x \to p}\Phi(x) = q$ and $\lim_{x \to p} J(x) = J_0$ exist. Furthermore, $q \notin E$. Indeed, $p \in \partial W$ while $E \subset W$ is open, so $p \notin E$. If $q$ were in $E$, then $\Phi|_E = \Id$ and $J|_E = I_r$ would give $J_0 I_2(p) = I_2(q)$ at distinct points $p \neq q$ of $N_2^\circ$. This again contradicts Lemma~\ref{lem:eval-jets}. Thus both $p$ and $q$ avoid $\overline{U_0}$. In Theorem~\ref{thm:two-freq}, continuity of source solutions immediately gives~\eqref{eq:4.5} at both $\lambda_1$ and $\lambda_2$, for the same pair $(p, q)$ and the same unitary $J_0$.
+
+Fix initial smooth local unitary frames of $E_1$ near $q$ and $E_2$ near $p$. Using Lemma~\ref{lem:eval-jets}, pick $r$ sources in $C_c^\infty(U_0; \bC^r)$ whose first-side solutions form an invertible $r \times r$ matrix $F_1(q)$ at $q$; by~\eqref{eq:4.5}, the paired second-side solutions form $F_2(p) = J_0^{-1} F_1(q)$, also invertible. Shrinking the chart neighborhoods keeps $F_1$ and $F_2$ invertible throughout. Since every column of $F_j$ solves $L_{j, \lambda} u = 0$, the product rule for $d_{A_j}^{*_{g_j}} d_{A_j} = -\Delta_{g_j, A_j}$ gives
+\[
+L_{j, \lambda}(F_j v) = (L_{j, \lambda} F_j) v - F_j \Delta_{g_j} v - 2 g_j^{ab}(d_{A_j, a} F_j)\partial_b v = -F_j\bigl(\Delta_{g_j} v + 2 g_j^{ab} C_{j, a} \partial_b v\bigr),
+\]
+proving~\eqref{eq:4.3}. The conjugated operator has scalar elliptic principal part $-\Delta_{g_j} I_r$ and zero zeroth-order term.
+
+Because Lemma~\ref{lem:eval-jets} is invariant under smooth invertible frame changes, one may choose $n$ source-solution matrices $X_1^1, \dots, X_1^n$ in the harmonic frame $F_1$ with $X_1^l(q) = 0$ and differentials at $q$ equal to $n$ linearly independent real covectors times $I_r$. Let $X_2^1, \dots, X_2^n$ be the paired source-solution matrices in $F_2$, and set
+\[
+x^l := \frac{1}{r}\Reop\tr X_1^l, \qquad y^l := \frac{1}{r}\Reop\tr X_2^l \qquad (1 \le l \le n).
+\]
+Then $(x^1, \dots, x^n)$ gives smooth local coordinates near $q$. On the matched set $W$, the relation $J F_2 = F_1 \circ \Phi$ implies $X_2^l = X_1^l \circ \Phi$. So $y^l = x^l \circ \Phi$, and the Gram matrices $(g_2^{-1}(dy^a, dy^b))$ and $(g_1^{-1}(dx^a, dx^b)) \circ \Phi$ match on $W$. Pass to the limit at $(p, q)$. This shows that $(g_2^{-1}(dy^a, dy^b))(p) = (g_1^{-1}(dx^a, dx^b))(q)$ is positive definite. So $(y^1, \dots, y^n)$ gives smooth coordinates near $p$. Next we align the two charts. Fix a chart neighborhood $U_1$ of $q$ for $x$. By the full convergence $\Phi(x) \to q$, we can choose a neighborhood $U_2$ of $p$ with $\Phi(W \cap U_2) \subset U_1$. Pick a small Euclidean ball $\Omega$ around $0$ inside $x(U_1) \cap y(U_2)$, and restrict both charts to the inverse images of $\Omega$. Now take any matched point $p' \in W$ in the restricted second chart. Then $x(\Phi(p')) = y(p') \in \Omega$, so $\Phi(p')$ lies in the restricted first chart. Hence $\Phi$ is the coordinate identity throughout its domain in $\Omega$. In these coordinates, $\partial_i X_1^l(0) = \delta_i^l I_r$. Agreement on $W \cap \Omega$ then forces $X_2^l(0) = 0$ and $\partial_i X_2^l(0) = \delta_i^l I_r$.
+
+Since~\eqref{eq:4.3} has no zeroth-order term, a two-jet at $0$ with zero value and zero gradient is constrained only by $g_1^{ij}(0) H_{ij} = 0$. Lemma~\ref{lem:eval-jets} supplies finitely many paired source-solution columns spanning this space at $0$; agreement on the open matched region abutting $0$ forces identical full Taylor jets at $0$ for every paired function and coefficient.
+
+Finally, take polar decompositions $F_j = H_j S_j$ in the initial local unitary frames, where $H_j$ is unitary and $S_j = (F_j^* F_j)^{1/2}$ is positive Hermitian. On the matched region, $J F_2 = F_1$ gives $F_2^* F_2 = F_1^* F_1$, hence $S_2 = S_1$ and $J H_2 = H_1$. Switching to the smooth local unitary frames $H_1, H_2$ makes $J = I_r$ on the matched region, where $g_j, A_j, Q_j, G_j$ therefore agree; we keep the notation $F_j$ for the harmonic-frame matrices in these unitary frames. A common real linear coordinate change (and the same linear combination of $X_j^1, \dots, X_j^n$, preserving~\eqref{eq:4.4}) sets $g_1(0) = g_2(0) = I_n$ and aligns the contact hyperplane horizontally with the matched side below $x_n = \kappa(x')$.
+\end{proof}
+
+In Theorem~\ref{thm:two-freq}, applying Proposition~\ref{prop:frontier} separately at $\lambda_1$ and $\lambda_2$ at the same touching ball yields two pairs of frequency-dependent contact charts built from $\lambda_1$- and $\lambda_2$-harmonic frames; these two local coordinate maps $T_1, T_2$ are reconciled in Section~\ref{subsec:elim} (Case~3) via Lemma~\ref{lem:conformal-uc}.
+
+\subsection{Spatial Dilation and Normalized Harmonic-Frame Operators}\label{subsec:dilation}
+
+As in~\cite[Section~2.5]{Ope26b}, we dilate the contact data of Proposition~\ref{prop:frontier} by a small parameter $\varrho > 0$. This parameter is kept distinct from $\lambda$. After the dilation, the metric and lower-order terms remain uniformly close to the Euclidean Laplacian on a fixed coordinate scale. On any bounded coordinate set, put
+\begin{equation}\label{eq:4.6}
+\begin{aligned}
+g_{j, \varrho}(x) &:= g_j(\varrho x), & A_{j, \varrho}(x) &:= \varrho A_j(\varrho x), & V_{j, \varrho}(x) &:= \varrho^2 V_j(\varrho x), \\
+G_{j, \varrho}(x, y) &:= \varrho^{n-2} G_j(\varrho x, \varrho y), & F_{j, \varrho}(x) &:= F_j(\varrho x).
+\end{aligned}
+\end{equation}
+Pull $L_{j, \lambda}$ back by $x \mapsto \varrho x$ and multiply by $\varrho^2$. This produces
+\begin{equation}\label{eq:4.7}
+L_{j, \varrho} := d_{A_{j, \varrho}}^{*_{g_{j, \varrho}}} d_{A_{j, \varrho}} + V_{j, \varrho} = -\Delta_{g_{j, \varrho}, A_{j, \varrho}} + V_{j, \varrho}.
+\end{equation}
+Here $dV_{g_{j, \varrho}}(y) = \varrho^{-n}(x \mapsto \varrho x)^* dV_{g_j}(y)$. So the scaling $\varrho^{n-2}$ in $G_{j, \varrho}$ balances $\varrho^2$ on the operator against $\varrho^{-n}$ on the volume density. Hence $G_{j, \varrho}$ keeps a unit matrix point source for $L_{j, \varrho}$, with $G_{j, \varrho}(x, y) = G_{j, \varrho}(y, x)^*$. Now let $\varrho \downarrow 0$. On every bounded coordinate set, $g_{j, \varrho} \to I_n$, $A_{j, \varrho} \to 0$, and $V_{j, \varrho} \to 0$ smoothly. Meanwhile $F_{j, \varrho}$ and $F_{j, \varrho}^{-1}$ keep uniform smooth bounds of every order. The dilated matched region contains $\{x_n < \varrho^{-1}\kappa(\varrho x')\}$, and thus contains every compact subset of $\{x_n < 0\}$ for small $\varrho$. Finally, an order~$-2$ interior parametrix for $L_{j, \lambda}$ gives $|G_j(x, y)| \le C|x - y|^{2-n}$ near $0$, with smooth remainder. After scaling by $\varrho^{n-2}$, every fixed separation $|x - y| \ge d_0 > 0$ gives uniform $C^m$ bounds on $G_{j, \varrho}$ for small $\varrho$.
+
+For any smooth positive scalar factor $c_j > 0$, define the normalized harmonic-frame operator
+\begin{equation}\label{eq:4.8}
+\cL_j v := -c_j F_{j, \varrho}^{-1} L_{j, \varrho}(F_{j, \varrho} v) = c_j\bigl(\Delta_{g_{j, \varrho}} v + 2 g_{j, \varrho}^{ab} C_{j, \varrho, a}\partial_b v\bigr),
+\end{equation}
+where $C_{j, \varrho} = F_{j, \varrho}^{-1}(d F_{j, \varrho} + A_{j, \varrho} F_{j, \varrho}) = \varrho C_j(\varrho\,\cdot\,)$. Whenever $c_j > 0$ has uniform smooth bounds (as in~\eqref{eq:5.4}), $\cL_j$ has positive-definite scalar principal matrix $c_j g_{j, \varrho}^{-1}$, smooth $r \times r$ first-order coefficients tending smoothly to zero as $\varrho \downarrow 0$, and zero zeroth-order term.
+
+\section{Separate-Equation Continuation, Small-Ball Invertibility, and Uniform Transfer Bounds}\label{sec:transfer}
+
+In this section we extend the mixed Green matrix across separated pairs and onto shrinking geodesic spheres around the contact point, build the matrix harmonic transfer density while replacing energy coercivity on moving balls with a uniform small-ball Poincar\'e bound for indefinite potentials $V_j = Q_j - \lambda I_r$, and prove the uniform $L^2$ transfer density estimate in arbitrary rank $r \ge 1$. Throughout Sections~\ref{sec:transfer} and~\ref{sec:moments}, we drop the subscript $\varrho$ on $g_j, A_j, V_j, G_j, F_j$, writing $\varrho$ explicitly whenever the limit $\varrho \downarrow 0$ is invoked.
+
+\subsection{Two-Variable Continuation for Arbitrary-Rank Systems with Potential}\label{subsec:two-var}
+
+In the local unitary frames of Proposition~\ref{prop:frontier}, let $\cV_1 := \bC^r$ and $\cV_2 := \overline{\bC^r}$ carry the standard Hermitian inner products. On a product coordinate set, a smooth $\cV_1 \otimes \cV_2$-valued function $F(x, y)$ (viewed as an $r \times r$ matrix kernel) is a product solution of $(L_{1, \varrho}, \overline{L_{2, \varrho}})$ if
+\begin{equation}\label{eq:5.1}
+(L_{1, \varrho, x} \otimes I) F(x, y) = 0, \qquad (I \otimes \overline{L_{2, \varrho, y}}) F(x, y) = 0.
+\end{equation}
+Here $\overline{L_{2, \varrho}}$ acts on the second factor with complex-conjugated matrix coefficients. Equivalently, the columns of $F(x, y)^*$ solve $L_{2, \varrho, y} u = 0$. Since $V_j = V_j^*$ is Hermitian, $G_j(x, y) = G_j(y, x)^*$. Now let $y \in W_\varrho$, away from $x$. Then $G_1(x, y)$ solves the first equation in $x$. Also $G_1(x, y)^* = G_1(y, x)$ solves $L_{1, \varrho, y} u = 0$. The coefficients match on $W_\varrho$, so it also solves $L_{2, \varrho, y} u = 0$ there. In the same way, $G_2(x, y)$ solves both equations of~\eqref{eq:5.1} for $x \in W_\varrho$ away from $y$.
+
+\begin{proposition}[Fixed-separation product continuation for arbitrary rank and potential]\label{prop:prod-cont}
+Fix $B \ge 2$ and $0 < d < 1$, and let $W_\varrho$ be the dilated matched domain. Let $\varrho > 0$ be sufficiently small. Then the compatible data $G_1(x, y)$ ($y \in W_\varrho$) and $G_2(x, y)$ ($x \in W_\varrho$) extend to a smooth product solution $G(x, y)$ of~\eqref{eq:5.1} on a connected open neighborhood of $K_{B, d} := \{(x, y) : |x| \le B,\; |y| \le B,\; |x - y| \ge d\}$. This solution matches $G_1$ for $y \in W_\varrho$ and $G_2$ for $x \in W_\varrho$, and it has a unique germ near $K_{B, d}$. For every integer $m \ge 0$, its $C^m$ norm on $K_{B, d}$ stays uniformly bounded for all small $\varrho > 0$.
+\end{proposition}
+
+\begin{proof}
+For $n \ge 3$, $K_{B, d}$ is path-connected: translate the midpoint of $(x, y) \in K_{B, d}$ linearly to $0$ at fixed $x - y$ to reach $((x-y)/2, -(x-y)/2)$, and connect any two antipodal pairs $(v, -v)$ ($d/2 \le |v| \le B$) by rotation and radial scaling. Separate-variable unique continuation therefore gives uniqueness of the germ on any connected neighborhood of $K_{B, d}$.
+
+In~\cite[Section~3]{Ope26b},~\cite[Lemma~3.1, Proposition~3.2, and Lemma~3.3]{Ope26b} are proved for arbitrary finite-dimensional Hermitian spaces $\cV_1, \cV_2$ and general scalar-principal elliptic systems $L_i = -\Delta_{g_i} I_{\cV_i} + C_i^a \partial_a + D_i$ allowing smooth endomorphism potentials $D_i$, while~\cite[Proposition~3.4]{Ope26b} is stated for rank-two connection Laplacians. Its proof transfers to $(L_{1, \varrho}, \overline{L_{2, \varrho}})$ in arbitrary fixed rank $r \ge 1$ with smooth Hermitian potentials $V_{j, \varrho}$:
+\begin{enumerate}
+\item In the cross-extension lemma~\cite[Lemma~3.1]{Ope26b}, singular-value decay $\mu_j \le C_N(1 + j)^{-N}$ of $H_1(D_1) \to L^2(S_1; \bC^r)$ comes from componentwise Fourier truncation in a containing cube; changing fiber rank from $2$ to $r$ multiplies the rank count by $r$ and changes only the fixed constants $C_N$.
+\item In the strict Carleman bound~\cite[(3.6)]{Ope26b}, $\tau^3 \|e^{\tau\theta} w\|_{L^2}^2 + \tau\|\nabla(e^{\tau\theta} w)\|_{L^2}^2 \le C\|e^{\tau\theta} L_i w\|_{L^2}^2$ ($\tau \ge \tau_0$), the zeroth-order matrix term $D_i$ (containing $V_{i, \varrho} = O(\varrho^2)$) contributes at most $C\|e^{\tau\theta} w\|_{L^2}^2$, absorbed into $\tau^3\|e^{\tau\theta} w\|_{L^2}^2$ for large $\tau_0$.
+\item The strict geometric convexity criterion~\cite[Proposition~3.2]{Ope26b} and two-stage tube sweeping in~\cite[Proposition~3.4]{Ope26b} depend only on the spatial principal metrics $(g_{1, \varrho}, g_{2, \varrho})$ (the rank-one matrix step in~\cite[Proposition~3.2]{Ope26b} concerns a real spatial covariance matrix on $\bR^n$, independent of $r$).
+\item Since $g_{j, \varrho} \to I_n$, $A_{j, \varrho} \to 0$, and $V_{j, \varrho} \to 0$ smoothly on bounded sets while separated Green derivatives stay uniformly bounded by the order~$-2$ parametrix,~\cite[Proposition~3.4]{Ope26b} gives the extension with uniform $C^m$ bounds for small $\varrho > 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\subsection{Normalized Inverse Metrics, Shrinking Spheres, and Small-Ball Invertibility}\label{subsec:small-ball}
+
+To avoid notation clash with $Q_j$, denote the second normalized inverse metric by $\widetilde{a}$. Set
+\begin{equation}\label{eq:5.2}
+Y := \{y = (y', y_n) \in \bR^n : |y'| \le 1,\; -1 \le y_n \le 1\}, \qquad t_0(y) := y_n + |y'|^2.
+\end{equation}
+For a large fixed constant $L > 0$, define on a fixed neighborhood of $Y$ the reference metric $\gamma$, normalized inverse metrics $a, \widetilde{a}$, their difference $h$, and positive scalar multipliers $c_1, c_2$ by
+\begin{equation}\label{eq:5.3}
+\gamma := e^{-2L t_0} g_1, \qquad a := \gamma^{-1}, \qquad \widetilde{a} := \frac{n g_2^{-1}}{\tr(\gamma g_2^{-1})}, \qquad h := \widetilde{a} - a,
+\end{equation}
+\begin{equation}\label{eq:5.4}
+c_1 := e^{2L t_0}, \qquad c_2 := \frac{n}{\tr(\gamma g_2^{-1})}.
+\end{equation}
+Then $\tr(\gamma h) = 0$, $h \to 0$ in every $C^m$ norm as $\varrho \downarrow 0$, and the normalized harmonic-frame operators~\eqref{eq:4.8} read
+\begin{equation}\label{eq:5.5}
+\cL_1 = a^{ij}\partial_i\partial_j + B_1^i\partial_i, \qquad \cL_2 = \widetilde{a}^{ij}\partial_i\partial_j + B_2^i\partial_i,
+\end{equation}
+where $B_1^i, B_2^i$ are smooth $\bC^{r\times r}$-valued drifts tending smoothly to $0$ as $\varrho \downarrow 0$ and the zeroth-order terms vanish.
+
+As in~\cite[Sections~4.1--4.2]{Ope26b}, define the strictly $\gamma$-concave depth function
+\begin{equation}\label{eq:5.6}
+t(y) := \int_{1/8}^{t_0(y)} e^{-2Ls}\,ds, \qquad \Hess_\gamma t \le -c\gamma,
+\end{equation}
+and for an integer $p_* \ge 2$, amplitude $R_* > 0$, and parameter $0 < \delta \le 1$, set
+\begin{equation}\label{eq:5.7}
+\ell_\delta(t) := \delta\log(1 + e^{t/\delta}), \qquad r_\delta(y) := R_* \ell_\delta(t(y))^{p_*}, \qquad f_* := \log r_\delta, \qquad \beta := |df_*|_\gamma.
+\end{equation}
+By~\cite[Lemma~4.1]{Ope26b}, uniformly for $0 < \delta \le 1$ and small $\varrho$, one has $\beta \ge c p_*$, $\Hess_\gamma f_* \le -c\beta\gamma$, $|\partial^j f_*| \le C_j \beta^j$ ($j \ge 1$), a uniform Lipschitz bound on $r_\delta^{1/p_*}$, strict monotonicity $\partial_\delta r_\delta > 0$, $r_\delta \to 0$ on $\{t \le 0\}$ as $\delta \downarrow 0$, and $\sup_{0 < \delta \le 1, y \in Y} r_\delta \beta^2 \to 0$ as $R_* \downarrow 0$. Putting $t(1/4) := \int_{1/8}^{1/4} e^{-2Ls}\,ds > 0$, fix $t_b > 0$ with $3 t_b < t(1/4)$, define the core $K := \{y \in Y : y_n \ge -1/2,\; t(y) \le 2 t_b\} \Subset Y^\circ$, and pick a cutoff $\chi \in C_c^\infty(Y^\circ)$ equal to $1$ near $K$ with $\supp(d\chi) \subset \{y_n < -1/4\} \cup \{t > t_b\}$. On $\{t > t_b\}$, $r_\delta \ge R_* t_b^{p_*} > 0$. Introduce the provisional eighth-order metric bound
+\begin{equation}\label{eq:5.8}
+H_8(y) := \sum_{|\alpha| \le 8} |\partial^\alpha h(y)| \le \varepsilon r_\delta(y) \qquad (y \in Y).
+\end{equation}
+
+The constants are chosen in a fixed order. First fix $L, t_b, K, \chi$. Then pick $p_*$ large and $\varepsilon, R_* > 0$ small. They must be small enough for two things: every ball $B_\gamma(y, 2 r_\delta(y))$ sits in a normal neighborhood, and $r_\eta \beta_\eta^2 := r_\eta |d\log r_\eta|_\gamma^2 \le \varepsilon$ for all $0 < \eta \le 1$. Only then pick $\varrho$ small. Since $\partial_\eta r_\eta > 0$, if~\eqref{eq:5.8} holds at $\delta$, it holds for every $\eta \in [\delta, 1]$. Next, multiply the two equations of~\eqref{eq:5.1} outside by $c_1(x)$ and $c_2(y)$. This keeps product solutions intact and sets their principal metrics to $\gamma$ and $\widetilde{a}^{-1}$. Now we sweep down from $\eta = 1$, where the start comes from Proposition~\ref{prop:prod-cont}. The sweep combines two tools. The first is the strict sphere Hessian test~\cite[Lemma~4.3]{Ope26b}. It uses only these principal metrics,~\eqref{eq:5.8}, and $r_\eta \beta_\eta^2 \le \varepsilon$. The second is product extension and compact-cylinder gluing~\cite[Proposition~3.2, Lemma~3.3, and Proposition~4.4]{Ope26b}. The sweep uses the side faces $t > t_b$ (Proposition~\ref{prop:prod-cont}) and $y_n < -1/4$, where $G = G_1$ on the matched side. This extends $G(x, y)$ smoothly to a neighborhood of $\{(x, y) : y \in Y,\; d_\gamma(x, y) = r_\delta(y)\}$, for every $0 < \delta \le 1$ obeying~\eqref{eq:5.8}. The extension agrees with $G_1$ for $y_n < -1/4$ and with Proposition~\ref{prop:prod-cont} for $t > t_b$.
+
+Because $V_1 = Q_1 - \lambda I_r$ can be indefinite, the energy-coercivity step of~\cite[Proposition~4.5]{Ope26b} on moving geodesic balls needs a direct replacement.
+
+\begin{lemma}[Uniform small-ball Dirichlet invertibility for indefinite potentials]\label{lem:small-ball}
+Fix a smooth $\gamma$-orthonormal frame on a bounded neighborhood of $Y$. It identifies $(T_y\bR^n, \gamma_y) \cong (\bR^n, \delta)$ smoothly in $y \in Y$. Fix also a common normal radius $s_1 > 0$. For all sufficiently small $\varrho > 0$, there exists $0 < s_0 \le s_1$ (independent of $\varrho$) with the following property. For every $y \in Y$ and $0 < s \le s_0$, the zero-Dirichlet realization of $L_{1, \varrho}$ on $B_\gamma(y, s)$ is invertible. Moreover, pull $s^2 c_1 L_{1, \varrho}$ (and its harmonic-frame conjugate $-s^2 \cL_1$) back to the unit ball $B_1(0)$ via $z \mapsto \exp_y^\gamma(s z)$. This gives a smooth family of uniformly elliptic Dirichlet systems. The family extends smoothly to $(s, \varrho) = (0, 0)$, where both $s = 0$ limits equal $-\Delta_z I_r$. It has uniformly bounded inverses and smooth dependence on $(y, s, \varrho)$ in every Sobolev scale $H^{k_0}(B_1(0); \bC^r)$.
+\end{lemma}
+
+\begin{proof}
+Let $u \in H_0^1(B_\gamma(y, s); \bC^r)$ solve $L_{1, \varrho} u = 0$ in $B_\gamma(y, s)$. Pair with $u$ in the local unitary frame. This gives
+\[
+0 = \int_{B_\gamma(y, s)} \bigl(|d_{A_{1, \varrho}} u|_{g_{1, \varrho}}^2 + \langle V_{1, \varrho} u, u \rangle\bigr)\, dV_{g_{1, \varrho}}.
+\]
+The metric $g_{1, \varrho}$ is uniformly elliptic. The coefficients $A_{1, \varrho}, V_{1, \varrho}$ are uniformly bounded, and both tend smoothly to $0$ as $\varrho \downarrow 0$. So Cauchy--Schwarz provides constants $c_0 > 0$ and $C_1 < \infty$, independent of $y \in Y$, $s \in (0, s_1]$, and small $\varrho \ge 0$, with
+\begin{equation}\label{eq:5.9}
+0 \ge c_0 \|\nabla u\|_{L^2(B_\gamma(y, s))}^2 - C_1 \|u\|_{L^2(B_\gamma(y, s))}^2.
+\end{equation}
+Work in $\gamma$-normal coordinates at $y$, taken from the fixed $\gamma$-orthonormal frame. For $s \le s_1$, the metric $\gamma$ is uniformly equivalent to the Euclidean metric on $B_\gamma(y, s)$. So the ball Poincar\'e inequality yields $\|u\|_{L^2(B_\gamma(y, s))}^2 \le C_P s^2 \|\nabla u\|_{L^2(B_\gamma(y, s))}^2$. Now pick $0 < s_0 \le s_1$ with $C_1 C_P s_0^2 \le c_0/2$. This reduces~\eqref{eq:5.9} to $(c_0/2)\|\nabla u\|_{L^2}^2 \le 0$, which forces $u = 0$. Fredholmness of the strongly elliptic Dirichlet problem makes $L_{1, \varrho, D}$ invertible on $B_\gamma(y, s)$ for all $0 < s \le s_0$.
+
+Pull $s^2 c_1 L_{1, \varrho}$ back via $z \mapsto \exp_y^\gamma(s z)$ to $B_1(0)$. This yields a smooth strongly elliptic family with principal part $\delta^{ij} + O(s^2)$, first-order part $O(s)$, and zeroth-order coefficient
+\[
+s^2\bigl[c_1(L_{1, \varrho} I_r)\bigr]\circ\exp_y^\gamma(s z), \qquad L_{1, \varrho} I_r = V_{1, \varrho} - g_{1, \varrho}^{ab}\bigl(\partial_a A_{1, \varrho, b} + A_{1, \varrho, a} A_{1, \varrho, b} - \Gamma_{ab}^k(g_{1, \varrho}) A_{1, \varrho, k}\bigr),
+\]
+which is uniformly $O(s^2)$ and smooth down to $s = 0$ (in harmonic frames, the zeroth-order term of $-s^2\cL_1$ vanishes). At $s = 0$ this operator equals $-\Delta_z I_r$, an isomorphism $H^{k_0+2}(B_1(0)) \cap H_0^1(B_1(0)) \to H^{k_0}(B_1(0))$ for every $k_0 \ge 0$. Since~\eqref{eq:5.9} rules out Dirichlet zero modes across the compact set $Y \times [0, s_0] \times [0, \varrho_0]$, smooth parameter dependence of the inverse gives uniform bounds and smooth $(y, s, \varrho)$-dependence on every Sobolev scale; smooth conjugation by $F_{1, \varrho}$ preserves the same conclusion.
+\end{proof}
+
+Now form the matrix harmonic transfer on spheres of radius $r_\delta$ (keeping $r$ for bundle rank and taking $R_*$ small enough that $2 r_\delta(y) \le s_0$ on $Y$). For a solution $u$ of $L_{1, \varrho} u = 0$ near $\overline{B_\gamma(y, r_\delta(y))}$, define
+\begin{equation}\label{eq:5.10}
+S(y; u) := \int_{\partial B_\gamma(y, r_\delta(y))} \Bigl(G(x, y)^* \nabla_{\nu_1}^{A_1} u(x) - \bigl(\nabla_{\nu_1, x}^{A_1} G(x, y)\bigr)^* u(x)\Bigr)\, dS_1(x),
+\end{equation}
+where $\nu_1$ and $dS_1$ are the outward unit normal and surface density of $g_1$. For a harmonic-frame solution $v$ of $\cL_1 v = 0$, put
+\begin{equation}\label{eq:5.11}
+T_y v := F_2(y)^{-1} S(y; F_1 v).
+\end{equation}
+Let $S_y$ be the unit sphere of $(T_y\bR^n, \gamma_y)$ with rotation-invariant probability measure $d\sigma_y$.
+
+\begin{proposition}[Matrix harmonic transfer and cutoff bounds]\label{prop:transfer}
+Under~\eqref{eq:5.8} and $2 R_* \sup_Y \ell_1^{p_*} \le s_0$, there is a smooth $\bC^{r\times r}$-valued density $\psi = \psi_\delta$ on the unit sphere bundle $S_\gamma Y^\circ$ such that
+\begin{equation}\label{eq:5.12}
+T_y v = \int_{S_y} \psi_\delta(y, \omega)\, v\bigl(\exp_y^\gamma(r_\delta(y)\omega)\bigr)\, d\sigma_y(\omega).
+\end{equation}
+For every $y_0 \in Y^\circ$ and every local solution $v$ of $\cL_1 v = 0$ near $\overline{B_\gamma(y_0, r_\delta(y_0))}$, $y \mapsto T_y v$ solves $\cL_2(T_y v) = 0$ near $y_0$. For every pair $(v_1, v_2)$ of harmonic-frame solutions on the coordinate chart agreeing on the matched side,
+\begin{equation}\label{eq:5.13}
+\int_{S_y} \psi_\delta(y, \omega)\, d\sigma_y(\omega) = I_r, \qquad T_y v_1 = v_2(y).
+\end{equation}
+Moreover, for every integer $m \ge 0$, the angular $H^m(S_y)$ norms of $\psi_\delta$ and its first base derivatives on $\supp(d\chi)$ are uniformly bounded across admissible $\delta \in (0, 1]$ and small $\varrho > 0$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:small-ball}, the Dirichlet problem for $L_{1, \varrho}$ on $B_\gamma(y, r_\delta(y))$ is smoothly invertible for every $y \in Y^\circ$, so its Dirichlet-to-Neumann operator expresses $\nabla_{\nu_1}^{A_1} u$ smoothly in terms of $u|_{\partial B_\gamma(y, r_\delta(y))}$. Transposing onto $G(\cdot, y)^*$ in~\eqref{eq:5.10}, inserting $F_1$ and $F_2^{-1}$, and pulling back via $\omega \mapsto \exp_y^\gamma(r_\delta(y)\omega)$ produces $\psi_\delta$ in~\eqref{eq:5.12}.
+
+To see that $y \mapsto S(y; u)$ solves $L_{2, \varrho} S = 0$ near $y_0$, pick a fixed smooth surface $\Sigma$ enclosing $\partial B_\gamma(y, r_\delta(y))$ for $y$ near $y_0$ inside the common domain of $u$ and $G(\cdot, y)$. On the collar $U_y$ between them (with outward normal $\nu_{\partial U_y}$ equal to the outward normal on $\Sigma$ and $-\nu_1$ on $\partial B_\gamma(y, r_\delta(y))$), Green's identity for $L_{1, \varrho} = d_{A_1}^{*_{g_1}} d_{A_1} + V_1$ gives
+\begin{equation}\label{eq:5.14}
+\begin{aligned}
+\int_{U_y} \Bigl(G(x, y)^* L_{1, \varrho, x} u(x) &- \bigl(L_{1, \varrho, x} G(x, y)\bigr)^* u(x)\Bigr)\, dV_{g_1}(x) \\
+&= -\int_{\partial U_y} \Bigl(G(x, y)^* \nabla_{\nu_{\partial U_y}}^{A_1} u(x) - \bigl(\nabla_{\nu_{\partial U_y}, x}^{A_1} G(x, y)\bigr)^* u(x)\Bigr)\, dS_{g_1}(x).
+\end{aligned}
+\end{equation}
+Because $V_1 = V_1^*$ is Hermitian, the potential terms cancel as $G^*(V_1 - V_1^*)u = 0$, while $L_{1, \varrho, x} u = 0$ and $L_{1, \varrho, x} G(\cdot, y) = 0$ on $U_y$. Hence the right-hand side of~\eqref{eq:5.14} vanishes, equating~\eqref{eq:5.10} to the same integral over the fixed surface $\Sigma$. Differentiating under the fixed integral shows $L_{2, \varrho, y} S(y; u) = 0$ (the columns of $G(x, y)^*$ solve $L_{2, \varrho, y} w = 0$), so $\cL_2(T_y v) = 0$.
+
+For $y_n < -1/4$, one has $G = G_1$ and $F_1 = F_2$, so Green's representation formula (using $V_1 = V_1^*$) gives $S(y; u) = u(y)$ and $T_y v = v(y)$. Unique continuation on connected $Y^\circ$ gives $T_y v_1 = v_2(y)$ for every paired harmonic-frame pair $(v_1, v_2)$. Constant $\bC^r$-columns solve both $\cL_1 v = 0$ and $\cL_2 v = 0$ and match on the known side; testing on the standard basis of $\bC^r$ gives $\int_{S_y} \psi_\delta\, d\sigma_y = I_r$.
+
+Next come the bounds in the cutoff region. Fix an open neighborhood $O_\chi$ of $\supp(d\chi)$ with $\overline{O_\chi} \subset \{y_n < -1/4\} \cup \{t > t_b\}$. On $\{t > t_b\}$ one has $r_\delta \ge R_* t_b^{p_*} > 0$. So there Proposition~\ref{prop:prod-cont} and Lemma~\ref{lem:small-ball} give uniform smooth bounds on $\psi_\delta$ and on its first base derivatives. On $\{y_n < -1/4\}$, the map $T_y v = v(y)$ is center evaluation for the ball Dirichlet problem of $\cL_1$. Pull back to $B_1(0)$ via $z \mapsto \exp_y^\gamma(s z)$. The center $0$ stays at distance $1$ from $\partial B_1(0)$. So Lemma~\ref{lem:small-ball} and off-diagonal elliptic regularity show that the center-evaluation kernel is smooth in boundary coordinates and in $(y, s)$. They also give uniform bounds on every angular Sobolev norm and on the first $(y, s)$-derivative. Setting $s = r_\delta(y)$ introduces only $|dr_\delta|_\gamma = r_\delta\beta$. This factor is bounded uniformly: $r_\delta\beta = r_\delta\beta^2/\beta \le \varepsilon/(c p_*)$, since $r_\delta\beta^2 \le \varepsilon$ and $\beta \ge c p_*$. Finally, solve the Dirichlet problem on the slightly larger ball $B_\gamma(y, r_\delta(y)(1 + \eta))$. By Lemma~\ref{lem:small-ball} it is invertible for $0 < \eta \le 1/2$. Sending $\eta \downarrow 0$ shows that traces of functions harmonic near $\overline{B_\gamma(y, r_\delta(y))}$ are dense in $C^\infty(S_y; \bC^r)$. This identifies $\psi_\delta$ with the center-evaluation density on $\{y_n < -1/4\}$.
+\end{proof}
+
+\subsection{System Angular Coercivity and Uniform \texorpdfstring{$L^2$}{L2} Transfer Density Bound}\label{subsec:coercivity}
+
+Because conjugation by $F_j$ has removed $V_j$, the operators~\eqref{eq:5.5} have zero zeroth-order terms, so the scalar-to-system coercivity comparison of~\cite[Section~5]{Ope26b} carries over to $r \times r$ matrix densities in arbitrary fixed rank $r \ge 1$.
+
+Let $\nabla$ denote horizontal covariant differentiation on $S_\gamma Y$ with respect to $\gamma$ (entrywise in harmonic frames), and define the weighted base-sphere norm on smooth $\bC^{r\times r}$-valued functions $\varphi$ (with the Frobenius matrix norm) by
+\begin{equation}\label{eq:5.15}
+N(\varphi)^2 := \int_Y \Bigl(\|\nabla\varphi\|_0^2 + \beta^2\|\varphi\|_1^2 + \beta^{-1}\|\nabla\varphi\|_{1/2}^2 + \beta\|\varphi\|_{3/2}^2\Bigr)\, dV_\gamma,
+\end{equation}
+where $\|w(y, \cdot)\|_s := \|(1 + B)^s w(y, \cdot)\|_{L^2(S_y)}$ and $B$ is the radial boundary derivative of Euclidean harmonic extension on the unit ball. For a column harmonic-frame solution $v$ of $\cL_1 v = 0$ near $\overline{B_\gamma(y, r_\delta(y))}$, put $\mathbf{v}(y, \omega) := v(\exp_y^\gamma(r_\delta(y)\omega))$, let $C_i$ be the moving trace operator defined by $\nabla_i \mathbf{v} = C_i \mathbf{v}$ (via Lemma~\ref{lem:small-ball}), and let $C_i^t$ be its bilinear row transpose $\int_{S_y}(C_i^t\psi)\mathbf{v}\, d\sigma_y = \int_{S_y}\psi(C_i\mathbf{v})\, d\sigma_y$. Let $C_{i, 0}$ be the corresponding operator for the real scalar operator $c_1 \Delta_{g_1}$ with principal matrix $a = \gamma^{-1}$, where $C_{i, 0}^t = C_{i, 0}^*$~\cite[p.~29]{Ope26b}.
+
+Write $\cL_2 = \widetilde{a}^{ij}\nabla_i\nabla_j + b_2^i\nabla_i$ (with $b_2^k = B_2^k + \widetilde{a}^{ij}\Gamma_{ij}^k(\gamma) I_r$) and $c_2\Delta_{g_2} = \widetilde{a}^{ij}\nabla_i\nabla_j + b_{2, 0}^i\nabla_i$. Set $D_i := \nabla_i + C_i^t$, $D_{i, 0} := \nabla_i + C_{i, 0}^*$, and define
+\begin{equation}\label{eq:5.16}
+\cP := r_\delta\bigl(\widetilde{a}^{ij} D_i D_j + b_2^i D_i\bigr), \qquad \cP_0 := r_\delta\bigl(\widetilde{a}^{ij} D_{i, 0} D_{j, 0} + b_{2, 0}^i D_{i, 0}\bigr),
+\end{equation}
+where $b_2^i$ acts by left matrix multiplication and $\cP_0$ acts entrywise on $r \times r$ matrices. Differentiating~\eqref{eq:5.12} twice and testing on the dense traces of local $\cL_1$-harmonic columns (from Lemma~\ref{lem:small-ball} on enlarged balls) yields $\cP\psi_\delta = 0$ on $Y^\circ$.
+
+\begin{proposition}[Arbitrary-rank system coercivity and uniform $L^2$ density bound, adapted from {\cite[Propositions~5.4 and~5.5]{Ope26b}}]\label{prop:coercivity}
+With the fixed geometry of Section~\ref{subsec:small-ball}, pick $p_*$ large and $\varepsilon, R_* > 0$ small enough that $2 R_* \sup_Y \ell_1^{p_*} \le s_0$ and $r_\delta\beta^2 \le \varepsilon$ for $0 < \delta \le 1$. Then for all sufficiently small $\varrho > 0$, there exists $C < \infty$ (independent of $\delta$ and $\varrho$) such that whenever~\eqref{eq:5.8} holds on $Y$:
+\begin{enumerate}
+\item \emph{(System coercivity.)} Every smooth $\bC^{r\times r}$-valued $\varphi$ with compact base support in $Y^\circ$ and zero fiber mean satisfies $N(\varphi) \le C\|\cP\varphi\|_{L^2(S_\gamma Y)}$.
+\item \emph{(Uniform transfer density.)} The matrix density $\psi_\delta$ of Proposition~\ref{prop:transfer} satisfies
+\begin{equation}\label{eq:5.17}
+\|\chi\psi_\delta\|_{L^2(S_\gamma Y)} \le C.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:small-ball}, pulling $-s^2\cL_1$ and $-s^2 c_1\Delta_{g_1}$ back to $B_1(0)$ yields smooth strongly elliptic Dirichlet families with common scalar principal symbol $(\delta^{ij} + O(s^2))I_r$ and $s = 0$ limit $-\Delta_z I_r$ (since $V_1$ is gone). The boundary-symbol factorization of~\cite[Lemma~5.1]{Ope26b} therefore holds in arbitrary fixed rank $r \ge 1$, giving $C_{i, 0}^* = r_\delta^{-1}\cA_i^* + f_i B + E_i + \widetilde{F}_i$ (with $\cA_i^*$ the sphere adjoint of the boundary ambient derivative of Euclidean harmonic extension, $f_i := \nabla_i f_*$, $E_i \in r_\delta\Psi^1$, $\widetilde{F}_i \in \Psi^0$) and
+\begin{equation}\label{eq:5.18}
+K_i := C_i^t - C_{i, 0}^* \in \Psi^0, \qquad \nabla K_i \in \beta\Psi^0,
+\end{equation}
+uniformly in $\beta_0 = c p_* \ge 1$.
+
+Apply the scalar coercivity estimate~\cite[Proposition~5.3]{Ope26b} (purely scalar, using $a, \widetilde{a}$, the uniform profile bounds of Section~\ref{subsec:small-ball}, $r_\delta\beta^2 \le \varepsilon$, and $H_8 \le \varepsilon r_\delta$) to each of the $r^2$ mean-zero entries $\varphi_{ab}$ of $\varphi$. Summing the squared bounds over $1 \le a, b \le r$ yields
+\begin{equation}\label{eq:5.19}
+N(\varphi) \le C_0\|\cP_0\varphi\|_{L^2(S_\gamma Y)},
+\end{equation}
+with $C_0$ independent of $\delta, \varrho, \beta_0$ for large $\beta_0$ and small $\varepsilon$. Comparing $\cP$ and $\cP_0$ from~\eqref{eq:5.16} without commuting matrix factors (as in~\cite[(5.31)]{Ope26b}) gives
+\begin{equation}\label{eq:5.20}
+\cP - \cP_0 = r_\delta\Bigl[\widetilde{a}^{ij}\bigl(D_{i, 0} K_j + K_i D_{j, 0} + K_i K_j\bigr) + L_{q^i} D_{i, 0} + L_{b_2^i} K_i\Bigr], \qquad q^i := b_2^i - b_{2, 0}^i I_r,
+\end{equation}
+where $L_M$ is left multiplication by $M$. Since $r_\delta C_{i, 0}^* \in (1 + r_\delta\beta + r_\delta)\Psi^1$, $r_\delta\nabla K_j \in r_\delta\beta\Psi^0$,~\eqref{eq:5.18} holds, drifts are bounded, and $r_\delta\beta \le \varepsilon/\beta$, every smooth $\bC^{r\times r}$-valued $w$ on $S_\gamma Y$ (with no zero-mean condition) obeys
+\[
+\|(\cP - \cP_0)w\|_{L^2} \le C_1\bigl(\|w\|_{L^2(Y; H^1(S_y))} + \|r_\delta\nabla w\|_{L^2}\bigr).
+\]
+For $\varphi$ supported compactly in $Y^\circ$ with zero fiber mean, the right-hand side is at most $C_1(\beta_0^{-1} + \varepsilon\beta_0^{-2})N(\varphi)$. Combining with~\eqref{eq:5.19} gives $N(\varphi) \le C_0\|\cP\varphi\|_{L^2} + C_0 C_1(\beta_0^{-1} + \varepsilon\beta_0^{-2})N(\varphi)$; increasing $p_*$ so $C_0 C_1(\beta_0^{-1} + \varepsilon\beta_0^{-2}) \le 1/2$ proves~(1).
+
+For~(2), put $\varphi := \chi(\psi_\delta - I_r)$. By~\eqref{eq:5.13}, $\varphi$ is smooth, compactly supported in $Y^\circ$, and has zero fiber mean on every $S_y$. From $\cP\psi_\delta = 0$,
+\begin{equation}\label{eq:5.21}
+\cP\varphi = -\chi\cP I_r + [\cP, \chi](\psi_\delta - I_r).
+\end{equation}
+Because $\cP_0 1$ is uniformly bounded and the bound for~\eqref{eq:5.20} maps $I_r$ uniformly into $L^2$, $\chi\cP I_r$ is uniformly bounded in $L^2$. Expanding the commutator with the scalar cutoff $\chi$ from~\eqref{eq:5.16} gives
+\[
+[\cP, \chi]w = r_\delta\widetilde{a}^{ij}\bigl((\Hess_\gamma\chi)_{ij} w + (\partial_i\chi) D_j w + (\partial_j\chi) D_i w\bigr) + r_\delta b_2^i(\partial_i\chi) w.
+\]
+Fiber operators commute with $\chi$, and $r_\delta C_i^t$ has uniformly bounded angular order-one seminorms in fixed rank $r \ge 1$, giving~\cite[(5.33)]{Ope26b}: $\|[\cP, \chi]w\|_{L^2} \le C_\chi(\|w\|_{L^2(O_\chi; H^1(S_y))} + \|r_\delta\nabla w\|_{L^2(S_\gamma O_\chi)})$ on $O_\chi$ ($\overline{O_\chi} \subset \{y_n < -1/4\} \cup \{t > t_b\}$), which is uniformly bounded by Proposition~\ref{prop:transfer}. Part~(1) then bounds $N(\varphi)$, hence $\|\varphi\|_{L^2}$, uniformly; adding $\chi I_r$ proves~\eqref{eq:5.17}.
+\end{proof}
+
+\section{Arbitrary-Rank Matrix Moments, Finite Type, and Local Conformal Equivalence}\label{sec:moments}
+
+We now turn the $L^2$ transfer bound~\eqref{eq:5.17} into an improvement of~\eqref{eq:5.8} from order $r_\delta$ to order $r_\delta^{3/2}$, close the continuity bootstrap over $\delta \in (0, 1]$ at a single fixed dilation $\varrho > 0$, and obtain local conformal equivalence with equality of normalized harmonic-frame operators across the frontier point.
+
+\subsection{Selected Harmonic Jets and Uniform Spanning in Arbitrary Rank}\label{subsec:spanning}
+
+Take $X_j^1, \dots, X_j^n$ and the finite set of paired zero-value, zero-gradient Hessian columns from Proposition~\ref{prop:frontier} (before dilation). Under the dilation parameter $\varrho > 0$, set
+\begin{equation}\label{eq:6.1}
+\widehat{X}_j^l(y) := \varrho^{-1} X_j^l(\varrho y) \qquad (1 \le l \le n),
+\end{equation}
+so $\frac{1}{r}\Reop\tr\widehat{X}_j^l(y) = y^l$ on both sides, $\widehat{X}_j^l(0) = 0$, and $\partial_i\widehat{X}_j^l(0) = \delta_i^l I_r$. Rescale each additional paired column $u_j$ by $\varrho^{-2} u_j(\varrho y)$. Then list all resulting $\bC^r$-valued column pairs as $(v_{1, \nu}, v_{2, \nu})$, $1 \le \nu \le N$. This list includes all $nr$ columns of $\widehat{X}_j^1, \dots, \widehat{X}_j^n$. Each paired difference vanishes on the matched open region abutting $0$. So all derivatives match at $0$. Taylor's formula then gives uniform $C^m$ bounds on $v_{1, \nu}$ and $v_{2, \nu}$ on $Y$ for small $\varrho > 0$.
+
+\begin{lemma}[Uniform arbitrary-rank harmonic-jet spanning, adapted from {\cite[Lemma~6.1]{Ope26b}}]\label{lem:spanning}
+For every sufficiently small $\varrho > 0$ and every $y \in Y$, the one- and two-jets $(\partial_i v_{1, \nu}(y), \partial_i\partial_j v_{1, \nu}(y))$, $1 \le \nu \le N$, span over $\bC$ the space of all pairs $(p, H)$ with $p_i \in \bC^r$ and $H_{ij} = H_{ji} \in \bC^r$ satisfying
+\begin{equation}\label{eq:6.2}
+a^{ij}(y) H_{ij} + B_1^i(y) p_i = 0.
+\end{equation}
+Coefficients achieving prescribed data in~\eqref{eq:6.2} are supplied by a smooth right inverse with uniform bounds of every fixed order on $Y$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho \downarrow 0$. The columns of $\widehat{X}_1^l$ converge smoothly to $y^l e_\alpha$. Here $1 \le l \le n$, $1 \le \alpha \le r$, and $\{e_\alpha\}$ is the standard basis of $\bC^r$. The quadratically rescaled columns converge smoothly to homogeneous quadratic $\bC^r$-valued polynomials. These polynomials span all trace-free symmetric Hessians $\sum_{i=1}^n H_{ii} = 0$. So at any $y \in Y$, the quadratic polynomials realize any trace-free Hessian, and the affine columns adjust the gradient freely. Contraction with the positive-definite $a(y)$ maps onto $\bC^r$. Hence the solution spaces of~\eqref{eq:6.2} form a smooth constant-rank vector bundle over $Y$. The gradient and the $a$-trace-free Hessian trivialize this bundle. Now the evaluation matrix $T(y)$ has full row rank at $\varrho = 0$. Since $Y$ is compact, its smallest nonzero singular value stays bounded away from $0$ for small $\varrho$. Then $T^*(T T^*)^{-1}$ gives the desired uniformly smooth right inverse.
+\end{proof}
+
+\subsection{Displacement Matrices, Weighted Moments, and Pointwise Interpolation}\label{subsec:moments}
+
+Fix $0 < \delta \le 1$ obeying~\eqref{eq:5.8}. Define smooth $\bC^{r\times r}$-valued displacement matrices $D^1(y), \dots, D^n(y)$ (independent of $\delta$) by solving
+\begin{equation}\label{eq:6.3}
+\widehat{X}_2^l(y) - \widehat{X}_1^l(y) = \sum_{i=1}^n D^i(y)\,\partial_i\widehat{X}_1^l(y) \qquad (1 \le l \le n).
+\end{equation}
+Since $\partial_i\widehat{X}_1^l \to \delta_i^l I_r$ smoothly as $\varrho \downarrow 0$, the map $(D^1, \dots, D^n) \mapsto (\sum_i D^i \partial_i\widehat{X}_1^l)_{l=1}^n$ (right multiplication) is uniformly invertible with uniform smooth bounds for small $\varrho$. Hence $D^i$ is smooth, uniformly bounded in every $C^m(Y)$, and independent of $\delta$. For each column pair, set
+\begin{equation}\label{eq:6.4}
+R_\nu := v_{2, \nu} - v_{1, \nu} - D^i \partial_i v_{1, \nu} \qquad (1 \le \nu \le N),
+\end{equation}
+which is likewise smooth, uniformly bounded in every $C^m(Y)$, and independent of $\delta$.
+
+\begin{lemma}[Weighted moment and pointwise interpolation bounds, adapted from {\cite[Lemmas~6.2 and~6.3]{Ope26b}}]\label{lem:moments}
+Set $d_* := 10 + n/2$, $\eta := 1/(2 d_*)$, $p_* > 2 d_*$, and $m \ge \lceil 10 + 3 d_* \rceil$. Under~\eqref{eq:5.8}, there exist constants $C < \infty$ and $\rho_0 > 0$, independent of $\delta$ and small $\varrho$, such that
+\begin{equation}\label{eq:6.5}
+\|\chi D / r_\delta\|_{L^2(Y)} \le C, \qquad \|\chi R_\nu / r_\delta^2\|_{L^2(Y)} \le C \qquad (1 \le \nu \le N),
+\end{equation}
+and for every $y \in K$ with $r_\delta(y) < \rho_0$,
+\begin{equation}\label{eq:6.6}
+\sum_{|\alpha| \le 10} |\partial^\alpha D(y)| \le C r_\delta(y)^{1/2}, \qquad \sum_{|\alpha| \le 10} |\partial^\alpha R_\nu(y)| \le C r_\delta(y)^{3/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $x(y, \omega) := \exp_y^\gamma(r_\delta(y)\omega)$, $\rho(y) := \|\psi_\delta(y, \cdot)\|_{L^2(S_y)}$, and $M^i(y) := \int_{S_y}\psi_\delta(y, \omega)(x^i(y, \omega) - y^i)\, d\sigma_y(\omega)$. Because $|x(y, \omega) - y| \le C r_\delta(y)$, Cauchy--Schwarz gives $|M(y)| \le C r_\delta(y)\rho(y)$. Since $x^i - y^i$ is scalar, inserting the Taylor expansion of $v_{1, \nu}(x(y, \omega))$ around $y$ into~\eqref{eq:5.12}--\eqref{eq:5.13} yields $v_{2, \nu} - v_{1, \nu} = M^i \partial_i v_{1, \nu} + E_\nu$ with $|E_\nu(y)| \le C r_\delta(y)^2\rho(y)$ in exact matrix order. Applying this to the columns of $\widehat{X}_j^l$ and subtracting~\eqref{eq:6.3} shows that the uniformly invertible map defining $D$ sends $D - M$ to $O(r_\delta^2\rho)$. Hence $|D - M| \le C r_\delta^2\rho$, $|D| \le C r_\delta\rho$, and $|R_\nu| \le C r_\delta^2\rho$. Multiplying by $\chi$, integrating over $Y$, and applying~\eqref{eq:5.17} proves~\eqref{eq:6.5}.
+
+For~\eqref{eq:6.6}, take $y \in K$ with $r_\delta(y) < \rho_0$ and set $s := r_\delta(y)^\eta$. Because $\eta > 1/p_*$ and $r_\delta^{1/p_*}$ is uniformly Lipschitz, shrinking $\rho_0$ ensures $B(y, s) \subset \{\chi = 1\}$ and $c r_\delta(y) \le r_\delta(z) \le C r_\delta(y)$ on $B(y, s)$, giving $\|D\|_{L^2(B(y, s))} \le C r_\delta(y)$ and $\|R_\nu\|_{L^2(B(y, s))} \le C r_\delta(y)^2$. Applying the finite-dimensional Taylor interpolation bound $|\partial^\alpha U(y)| \le C s^{-|\alpha|-n/2}\|U\|_{L^2(B(y, s))} + C_m s^{m - |\alpha|}$ ($|\alpha| < m$) componentwise to $D$ and $R_\nu$ for $|\alpha| \le 10$ proves~\eqref{eq:6.6}, as $1 - \eta d_* = 1/2$, $2 - \eta d_* = 3/2$, and $\eta(m - 10) \ge 3/2$.
+\end{proof}
+
+\subsection{Projected Displacement Equation and Arbitrary-Rank Trace Splitting}\label{subsec:trace-split}
+
+Insert $v_{2, \nu} = w + D^k \partial_k w + R$ ($w := v_{1, \nu}$, $R := R_\nu$) into $\cL_2 v_{2, \nu} = 0$, expand with $\widetilde{a} = a + h$ and $\cL_1 w = 0$, and eliminate third derivatives via $a^{ij}\partial_i\partial_j\partial_k w = -(\partial_k a^{ij})\partial_i\partial_j w - (\partial_k B_1^i)\partial_i w - B_1^i\partial_i\partial_k w$. Keeping noncommutative matrix order gives
+\begin{equation}\label{eq:6.7}
+\bigl(h^{ij} I_r + a^{li}\partial_l D^j + a^{lj}\partial_l D^i + \cB^{ij}(D)\bigr)\partial_i\partial_j w + Y^k\partial_k w = -\cL_2 R - 2 h^{ij}(\partial_i D^k)\partial_j\partial_k w - D^k h^{ij}\partial_i\partial_j\partial_k w,
+\end{equation}
+where
+\begin{equation}\label{eq:6.8}
+\cB^{ij}(D) := -D^k \partial_k a^{ij} + \frac{1}{2}\bigl(B_2^i D^j + B_2^j D^i - D^j B_1^i - D^i B_1^j\bigr),
+\end{equation}
+\begin{equation}\label{eq:6.9}
+Y^k := B_2^k - B_1^k + \widetilde{a}^{ij}\partial_i\partial_j D^k + B_2^i\partial_i D^k - D^l\partial_l B_1^k.
+\end{equation}
+Let $\Pi$ denote the entrywise projection of symmetric contravariant two-tensors onto their $\gamma$-trace-free part: $(\Pi T)^{ij} := T^{ij} - \frac{1}{n}\gamma_{kl} T^{kl} a^{ij}$. Since $\gamma_{ij} h^{ij} = 0$, one has $\Pi h = h$.
+
+\begin{lemma}[Projected displacement equation and trace splitting for every rank $r \ge 1$, adapted from {\cite[Lemma~6.4 and (6.17)--(6.18)]{Ope26b}}]\label{lem:trace-split}
+There exists a smooth $\bC^{r\times r}$-valued symmetric tensor $E^{ij}$ on $Y$ such that
+\begin{equation}\label{eq:6.10}
+h^{ij} I_r + \Pi\bigl(a^{li}\partial_l D^j + a^{lj}\partial_l D^i + \cB^{ij}(D)\bigr) = E^{ij}, \qquad \sum_{|\alpha| \le 8} |\partial^\alpha E(y)| \le C r_\delta(y)^{3/2} \quad (y \in K,\; r_\delta(y) < \rho_0).
+\end{equation}
+Define the real-linear projection and real codimension-one subspace
+\begin{equation}\label{eq:6.11}
+q(Z) := Z - \frac{1}{r}\Reop\tr(Z)\, I_r, \qquad V_0 := \{Z \in \bC^{r\times r} : \Reop\tr Z = 0\} \qquad (\dim_{\bR} V_0 = 2r^2 - 1),
+\end{equation}
+and split $D^i = d^i I_r + W^i$ with $d^i \in \bR$ and $W^i \in V_0$. Then
+\begin{equation}\label{eq:6.12}
+d^l = -\frac{1}{r}\Reop\tr\!\left(\sum_{i=1}^n W^i \partial_i\widehat{X}_1^l\right) \qquad (1 \le l \le n),
+\end{equation}
+and $W = (W^1, \dots, W^n)$ solves a first-order $V_0$-valued system with conformal-Killing principal part:
+\begin{equation}\label{eq:6.13}
+\Pi\bigl(a^{li}\partial_l W^j + a^{lj}\partial_l W^i\bigr) + \cB_0^{ij}(W) = E_0^{ij}, \qquad E_0 := q(E),
+\end{equation}
+where $\cB_0$ is a real-linear zeroth-order operator with uniformly smooth coefficients and $E_0$ obeys the same eighth-order $C r_\delta^{3/2}$ estimate as $E$.
+\end{lemma}
+
+\begin{proof}
+Write $Z_\nu$ for the right-hand side of~\eqref{eq:6.7} at $v_{1, \nu}$. On $\{y \in K : r_\delta(y) < \rho_0\}$, differentiating $Z_\nu$ up to order eight uses at most ten derivatives of $R_\nu$, eight of $h$, and nine of $D$, so~\eqref{eq:5.8} and~\eqref{eq:6.6} give $|\partial^\alpha Z_\nu(y)| \le C r_\delta(y)^{3/2}$ for $|\alpha| \le 8$. Pick a smooth uniformly bounded basis $\{H_s\}$ of scalar $a$-trace-free symmetric two-tensors ($a^{ij}(H_s)_{ij} = 0$) and use the right inverse of Lemma~\ref{lem:spanning} to realize zero gradient and Hessian $H_s e_\alpha$ ($1 \le \alpha \le r$). This removes the $Y^k \partial_k w$ term before differentiation and reconstructs all $r$ columns of the contraction of the left-hand side of~\eqref{eq:6.10} with $H_s$. Inverting this smooth duality defines $E^{ij}$ and gives~\eqref{eq:6.10} through order eight without differentiating $Y$.
+
+Next apply $\frac{1}{r}\Reop\tr$ to~\eqref{eq:6.3}. Because $\frac{1}{r}\Reop\tr\widehat{X}_j^l(y) = y^l$ for both $j = 1, 2$, the left-hand side vanishes while $\frac{1}{r}\Reop\tr(d^i\partial_i\widehat{X}_1^l) = d^i\partial_i y^l = d^l$, giving~\eqref{eq:6.12}. Applying $q$ to~\eqref{eq:6.10} annihilates $h^{ij} I_r$ and all derivative terms $\Pi(a^{li}\partial_l d^j + a^{lj}\partial_l d^i)I_r$; inserting the zeroth-order formula~\eqref{eq:6.12} into $q(\Pi(\cB^{ij}(d I_r + W)))$ yields~\eqref{eq:6.13} with no derivatives of $d$ or $W$ inside $\cB_0$.
+\end{proof}
+
+\begin{remark}[Rank-one behavior]\label{rem:rank1}
+Lemma~\ref{lem:trace-split} covers rank $r = 1$ in the same way as $r \ge 2$. First take a complex line bundle, so $r = 1$. Then $\bC^{1\times 1} = \bC$ and $q(z) = i\Imop z$. The space $V_0 = i\bR$ is one-dimensional over $\bR$. It captures complex $\Ugrp(1)$ phases or complex frames, even when $A_j = 0$. Next take the purely real scalar subcase: $r = 1$, $A_j = 0$, and real data. Here we choose real sources, by taking real parts, and we restrict $q$ to real scalars. This leaves $V_0^{\bR} = \{0\}$. Hence $W \equiv 0$, and $d \equiv 0$ by~\eqref{eq:6.12}. Then $h^{ij} = E^{ij}$ follows directly from~\eqref{eq:6.10}, without Lemma~\ref{lem:prolongation}.
+\end{remark}
+
+\subsection{Finite-Type Prolongation and Continuity Bootstrap Across the Frontier}\label{subsec:bootstrap}
+
+\begin{lemma}[Prolongation of the conformal-Killing principal part, {\cite[Lemma~6.5]{Ope26b}}]\label{lem:prolongation}
+Let $n \ge 3$, let $a = \gamma^{-1}$ be a smooth uniformly elliptic symmetric tensor on a coordinate domain, and let $V$ be any finite-dimensional real vector space. Suppose that a smooth $V$-valued vector field $W$ solves $\Pi(a^{li}\partial_l W^j + a^{lj}\partial_l W^i) + \cC^{ij}(W) = E^{ij}$ for a smooth real-linear zeroth-order operator $\cC$. Then every third derivative of $W$ is a smooth linear combination of $\partial^\zeta W$ ($|\zeta| \le 2$) and $\partial^\zeta E$ ($|\zeta| \le 2$). This combination has uniform smooth coefficient bounds on bounded coefficient sets.
+\end{lemma}
+
+\begin{proof}
+Differentiate twice and freeze $a^{ij} = \delta^{ij}$ at a point. Working componentwise in $V$, this reduces injectivity on third derivatives to one claim. The claim is that any homogeneous cubic vector field $Z$ with $\partial_i Z_j + \partial_j Z_i = 2\delta_{ij}\sigma$, where $\sigma = \frac{1}{n}\divop Z$, vanishes. To prove it, combine derivatives cyclically. This gives $\partial_i\partial_j Z_k = \delta_{jk}\partial_i\sigma + \delta_{ik}\partial_j\sigma - \delta_{ij}\partial_k\sigma$. The divergence in $k$ then gives $(n - 2)\partial_i\partial_j\sigma = -\delta_{ij}\Delta\sigma$. The trace of this identity gives $2(n - 1)\Delta\sigma = 0$. Since $n \ge 3$, both $2(n - 1)$ and $n - 2$ are nonzero. Hence $\Delta\sigma = 0$, and then $\partial_i\partial_j\sigma = 0$. Therefore $\partial_i\partial_j\partial_l Z_k = 0$. A homogeneous cubic with vanishing third derivatives is zero, so $Z = 0$. Finally, uniform ellipticity makes the linear map $T_a$ on third-derivative tensors uniformly left-invertible, with left inverse $(T_a^* T_a)^{-1} T_a^*$. This proves the lemma.
+\end{proof}
+
+\begin{proposition}[Strict improvement of $H_8$, adapted from {\cite[Proposition~6.6]{Ope26b}}]\label{prop:improve}
+Under the hypotheses of Lemma~\ref{lem:moments}, there exist constants $C < \infty$ and $\rho_0 > 0$, uniform for small $\varrho > 0$, such that~\eqref{eq:5.8} implies
+\begin{equation}\label{eq:6.14}
+H_8(y) \le C r_\delta(y)^{3/2} \qquad \text{and} \qquad \sum_{|\alpha| \le 9} |\partial^\alpha D(y)| \le C r_\delta(y)^{3/2}
+\end{equation}
+for every $y \in K$ with $r_\delta(y) < \rho_0$.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:prolongation} to~\eqref{eq:6.13} with $V = V_0$. Here $\dim_{\bR} V_0 = 2r^2 - 1$. The lemma gives, for every order-three multi-index $\alpha$,
+\begin{equation}\label{eq:6.15}
+\partial^\alpha W = \sum_{|\zeta| \le 2} C_{\alpha\zeta}\,\partial^\zeta W + \sum_{|\zeta| \le 2} F_{\alpha\zeta}\,\partial^\zeta E_0,
+\end{equation}
+with uniformly smooth coefficients. Now fix $y \in K$ with $r_\delta(y) < \rho_0$. Take the vertical segment $z(s) := (y', s)$, $-\frac{1}{2} \le s \le y_n$. By the definition of $K$, each $z(s)$ lies in $K$, and $r_\delta(z(s)) \le r_\delta(y) < \rho_0$ along the segment. The endpoint $z(-\frac{1}{2})$ lies in the dilated matched open set, where $\widehat{X}_2^l = \widehat{X}_1^l$. So $D$ and $W$ vanish to all orders at $s = -\frac{1}{2}$. Collect all derivatives of $W$ through order two at $z(s)$ into one vector $\cW(s)$. Then~\eqref{eq:6.15} gives a linear ODE $\cW'(s) = \cA(s)\cW(s) + \cF(s)$ with $\cW(-\frac{1}{2}) = 0$ and $|\cA(s)| \le C$. Lemma~\ref{lem:trace-split} gives $|\cF(s)| \le C r_\delta(y)^{3/2}$. Gronwall's inequality on $[-\frac{1}{2}, y_n]$ now yields $\sum_{|\alpha| \le 2}|\partial^\alpha W(y)| \le C r_\delta(y)^{3/2}$.
+
+Next we raise the order. Differentiate~\eqref{eq:6.15} $k - 3$ times, where $3 \le k \le 9$. This expresses the order-$k$ derivatives of $W$ through derivatives of $W$ and $E_0$ of order at most $k - 1 \le 8$. An induction using~\eqref{eq:6.10} then gives $\sum_{|\alpha| \le 9}|\partial^\alpha W(y)| \le C r_\delta(y)^{3/2}$. Equation~\eqref{eq:6.12} transfers this bound to $d$, and hence to $D$. Finally, differentiate~\eqref{eq:6.10} up to order eight. This bounds $H_8(y)$ by the derivatives of $D$ through order nine and of $E$ through order eight, which proves~\eqref{eq:6.14}.
+\end{proof}
+
+\begin{proposition}[Local conformal equivalence and equality of normalized harmonic-frame operators, adapted from {\cite[Proposition~6.7]{Ope26b}}]\label{prop:local-conf}
+In the contact coordinates, local unitary frames, and harmonic frames $F_j$ of Proposition~\ref{prop:frontier} (at fixed spectral frequency $\lambda$), there exists a connected open neighborhood $\Omega_0 \subset \Omega$ of $0$ on which $g_2 = e^{2\omega} g_1$ for a smooth real function $\omega \in C^\infty(\Omega_0)$ vanishing on the matched side, and
+\begin{equation}\label{eq:6.16}
+e^{2\omega} F_2^{-1} L_{2, \lambda}(F_2 v) = F_1^{-1} L_{1, \lambda}(F_1 v) \qquad \text{on } \Omega_0.
+\end{equation}
+Moreover, every paired coordinate matrix $X_j^l$ and every selected paired harmonic-frame column of Proposition~\ref{prop:frontier} agrees on $\Omega_0$.
+\end{proposition}
+
+\begin{proof}
+Fix $L, t_b, K, \chi$, then pick $p_*$ large for Propositions~\ref{prop:coercivity} and~\ref{prop:improve} and Lemma~\ref{lem:moments}, then pick $\varepsilon, R_* > 0$ small for Lemma~\ref{lem:small-ball} ($2 R_* \sup_Y \ell_1^{p_*} \le s_0$) and Proposition~\ref{prop:coercivity} ($r_\delta\beta^2 \le \varepsilon$). All constants in Proposition~\ref{prop:improve} are now uniform for small $\varrho > 0$.
+
+Choose $0 < \rho_* < \min(\rho_0, 1)$ with $C\rho_*^{1/2} \le \varepsilon/2$ in~\eqref{eq:6.14}. Since $h \to 0$ in $C^8(Y)$ as $\varrho \downarrow 0$ while $\rho_*$, $\min_Y r_1$, and $R_*(2 t_b)^{p_*}$ are fixed positive constants independent of $\varrho$, fix one small $\varrho > 0$ so that all small-$\varrho$ hypotheses of Propositions~\ref{prop:prod-cont}, \ref{prop:transfer}, \ref{prop:coercivity}, and~\ref{prop:improve} and Lemma~\ref{lem:spanning} hold, the dilated matched set contains $\{y \in Y : y_n < -1/4\}$, and
+\begin{equation}\label{eq:6.17}
+\sup_{y \in Y} H_8(y) \le \frac{\varepsilon}{2}\min\bigl\{\rho_*,\; \min_Y r_1,\; R_*(2 t_b)^{p_*}\bigr\}.
+\end{equation}
+Hold this $\varrho$ fixed and define $\cI := \{\delta \in (0, 1] : H_8(y) \le \varepsilon r_\delta(y) \text{ for all } y \in Y\}$. By~\eqref{eq:6.17}, $1 \in \cI$. For any $\delta \in \cI$, the stricter bound $H_8(y) \le \frac{\varepsilon}{2} r_\delta(y)$ holds across $Y$: if $y \in K$ and $r_\delta(y) < \rho_*$, Proposition~\ref{prop:improve} gives $H_8(y) \le C r_\delta(y)^{1/2} r_\delta(y) \le \frac{\varepsilon}{2} r_\delta(y)$; if $r_\delta(y) \ge \rho_*$,~\eqref{eq:6.17} gives $H_8(y) \le \frac{\varepsilon}{2}\rho_* \le \frac{\varepsilon}{2} r_\delta(y)$; if $y \in Y \setminus K$, then either $y_n < -1/2$ (where $h \equiv 0$) or $t(y) > 2 t_b$, so $\ell_\delta(t(y)) \ge t(y) > 2 t_b$, hence $r_\delta(y) \ge R_*(2 t_b)^{p_*}$, and~\eqref{eq:6.17} again gives $H_8(y) \le \frac{\varepsilon}{2} r_\delta(y)$.
+
+By continuity and compactness of $Y$, $\cI$ is closed in $(0, 1]$. Since $\min_Y r_\delta > 0$ for each $\delta > 0$, the half-bound makes $\cI$ open in $(0, 1]$ as well. Connectedness forces $\cI = (0, 1]$.
+
+On the neighborhood $K^\circ \cap \{t < 0\}$ of $0$, $r_\delta(y) \to 0$ as $\delta \downarrow 0$, whereas $h, D, R_\nu$ do not depend on $\delta$. Letting $\delta \downarrow 0$ in~\eqref{eq:5.8} and~\eqref{eq:6.6} forces $h \equiv 0$, $D \equiv 0$, and $R_\nu \equiv 0$ on $K^\circ \cap \{t < 0\}$. Thus $\widetilde{a} = a$ and $v_{2, \nu} = v_{1, \nu}$ ($1 \le \nu \le N$) on $K^\circ \cap \{t < 0\}$. Subtracting $\cL_1 v_{1, \nu} = 0$ from $\cL_2 v_{2, \nu} = 0$ gives
+\begin{equation}\label{eq:6.18}
+(B_2^i - B_1^i)\,\partial_i v_{1, \nu} = 0 \qquad (1 \le \nu \le N).
+\end{equation}
+Because the gradient projection of~\eqref{eq:6.2} is all of $(\bC^r)^n$, Lemma~\ref{lem:spanning} forces $B_2^i = B_1^i$ on $K^\circ \cap \{t < 0\}$. Together with $\widetilde{a} = a$ (which by~\eqref{eq:5.3} gives $g_2 = e^{2\omega} g_1$ with $e^{2\omega} := c_2/c_1 = e^{-2L t_0} n/\tr(\gamma g_2^{-1})$), this yields $\cL_2 = \cL_1$, i.e., $e^{2\omega} F_{2, \varrho}^{-1} L_{2, \varrho}(F_{2, \varrho} v) = F_{1, \varrho}^{-1} L_{1, \varrho}(F_{1, \varrho} v)$. Undoing the dilation $\varrho$ and taking $\Omega_0$ to be the connected component of $0$ in $\varrho(K^\circ \cap \{t < 0\}) \cap \Omega$ gives~\eqref{eq:6.16} and agreement of all selected paired columns on $\Omega_0$.
+\end{proof}
+
+\section{Exact Local Identification and Elimination of the Conformal Factor}\label{sec:elim}
+
+Throughout this section, fix a touching interior frontier point $p \in \partial W \cap N_2^\circ$ of the maximal match $(\Phi, J)$ from Proposition~\ref{prop:frontier}, where Proposition~\ref{prop:local-conf} restricts the coordinate identification $T = x^{-1} \circ y$ to a connected neighborhood $\Omega_0$ of $0$ on which $g_1, g_2$ are smoothly conformal and the normalized harmonic-frame operators agree. We first prove the conformal--potential transformation identity and then eliminate $\omega$ across all four theorems.
+
+\subsection{Conformal--Potential Transformation in Harmonic Frames}\label{subsec:conf-pot}
+
+\begin{lemma}[Conformal intertwining of connections and potentials; cf.\ {\cite[Lemma~7.1]{Ope26b}}]\label{lem:conf-intertwine}
+Let $\Omega \subset \bR^n$ ($n \ge 3$) be a connected open neighborhood of $0$ containing a nonempty connected open subset $\Omega_- \subset \Omega$. On $\Omega$, let $g_1, g_2$ be smooth Riemannian metrics, let $A_1, A_2 \in C^\infty(\Omega; T^*\Omega \otimes \fraku(r))$ be smooth unitary connection matrices in local unitary frames of $E_1, E_2$, let $Q_1, Q_2 \in C^\infty(\Omega; \Herm(\bC^r))$ be smooth Hermitian potentials, and let $\lambda \in \bR$. Suppose $(g_1, A_1, Q_1) = (g_2, A_2, Q_2)$ on $\Omega_-$, and suppose $F_1, F_2 \in C^\infty(\Omega; \GL(r, \bC))$ solve $(L_{g_j, A_j, Q_j} - \lambda I_r) F_j = 0$ on $\Omega$ with $F_1 = F_2$ on $\Omega_-$. Assume that on $\Omega$,
+\begin{equation}\label{eq:7.1}
+g_2 = e^{2\omega} g_1 \qquad (\omega \in C^\infty(\Omega; \bR),\; \omega|_{\Omega_-} = 0),
+\end{equation}
+and
+\begin{equation}\label{eq:7.2}
+e^{2\omega} F_2^{-1}(L_{g_2, A_2, Q_2} - \lambda I_r)(F_2 v) = F_1^{-1}(L_{g_1, A_1, Q_1} - \lambda I_r)(F_1 v) \qquad \forall\, v \in C^\infty(\Omega; \bC^r).
+\end{equation}
+Put $\phi := \frac{n-2}{2}\omega$, $f := e^\phi > 0$, and
+\begin{equation}\label{eq:7.3}
+J_{\loc} := f^{-1} F_1 F_2^{-1} = e^{-\phi} F_1 F_2^{-1} \in C^\infty(\Omega; \GL(r, \bC)).
+\end{equation}
+Then on all of $\Omega$:
+\begin{enumerate}
+\item $J_{\loc}(x) \in \Ugrp(r)$ is unitary, equals $I_r$ on $\Omega_-$, and intertwines the connections:
+\begin{equation}\label{eq:7.4}
+d_{A_1}(J_{\loc} u) = J_{\loc}\, d_{A_2} u \qquad \forall\, u \in C^\infty(\Omega; \bC^r).
+\end{equation}
+\item The potentials obey the conformal transformation identity
+\begin{equation}\label{eq:7.5}
+e^{2\omega}(Q_2 - \lambda I_r) = J_{\loc}^{-1}(Q_1 - \lambda I_r) J_{\loc} - f^{-1}(\Delta_{g_1} f)\, I_r,
+\end{equation}
+where $\Delta_{g_1} = \divop_{g_1}\nabla_{g_1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Define the harmonic-frame connection matrices
+\begin{equation}\label{eq:7.6}
+C_j := F_j^{-1}(d F_j + A_j F_j) \in C^\infty(\Omega; T^*\Omega \otimes \frakgl(r, \bC)), \qquad j = 1, 2.
+\end{equation}
+Set $V_j := Q_j - \lambda I_r$. In frame $F_j$, $d_{C_j} = d + C_j$, and $-\Delta_{g_j, A_j}$ transforms to $-\Delta_{g_j, C_j}$ where
+\begin{equation}\label{eq:7.7}
+\Delta_{g_j, C_j} v = g_j^{il}\Big((\partial_i + C_{j, i})(\partial_l + C_{j, l})v - \Gamma_{il}^k(g_j)(\partial_k + C_{j, k})v\Big).
+\end{equation}
+Thus
+\begin{equation}\label{eq:7.8}
+-F_j^{-1}(L_{g_j, A_j, Q_j} - \lambda I_r)(F_j v) = \Delta_{g_j, C_j} v - (F_j^{-1} V_j F_j)v.
+\end{equation}
+Expanding~\eqref{eq:7.7} by derivative order yields
+\begin{equation}\label{eq:7.9}
+\begin{aligned}
+\Delta_{g_j, C_j} v - (F_j^{-1} V_j F_j)v &= g_j^{il}\partial_i\partial_l v + \big(2 g_j^{il} C_{j, i} - g_j^{ab}\Gamma_{ab}^l(g_j) I_r\big)\partial_l v \\
+&\quad + \big(g_j^{il}(\partial_i C_{j, l} + C_{j, i} C_{j, l} - \Gamma_{il}^k(g_j) C_{j, k}) - F_j^{-1} V_j F_j\big)v.
+\end{aligned}
+\end{equation}
+Since $(L_{g_j, A_j, Q_j} - \lambda I_r) F_j = 0$, testing~\eqref{eq:7.8}--\eqref{eq:7.9} on constant basis vectors $v \equiv e_\alpha$ makes the zeroth-order coefficient vanish:
+\begin{equation}\label{eq:7.10}
+g_j^{il}\big(\partial_i C_{j, l} + C_{j, i} C_{j, l} - \Gamma_{il}^k(g_j) C_{j, k}\big) = F_j^{-1} V_j F_j.
+\end{equation}
+Under $g_2 = e^{2\omega} g_1$, $g_2^{il} = e^{-2\omega} g_1^{il}$ and
+\begin{equation}\label{eq:7.11}
+g_2^{ab}\Gamma_{ab}^k(g_2) = e^{-2\omega}\big(g_1^{ab}\Gamma_{ab}^k(g_1) - (n - 2)g_1^{kl}\partial_l\omega\big) = e^{-2\omega}\big(g_1^{ab}\Gamma_{ab}^k(g_1) - 2 g_1^{kl}\partial_l\phi\big).
+\end{equation}
+Hence for any connection matrix $C_2$,
+\begin{equation}\label{eq:7.12}
+e^{2\omega}\Delta_{g_2, C_2} v = \Delta_{g_1, C_2} v + 2 g_1^{kl}(\partial_l\phi)(\partial_k + C_{2, k})v.
+\end{equation}
+Equating the first-order coefficients in~\eqref{eq:7.2} (via~\eqref{eq:7.8}, \eqref{eq:7.9}, \eqref{eq:7.10}, and~\eqref{eq:7.12}) gives
+\[
+2 g_1^{il}(C_{2, i} + (\partial_i\phi)I_r) - g_1^{ab}\Gamma_{ab}^l(g_1)I_r = 2 g_1^{il} C_{1, i} - g_1^{ab}\Gamma_{ab}^l(g_1)I_r.
+\]
+Since $g_1^{il}$ is invertible,
+\begin{equation}\label{eq:7.13}
+C_2 = C_1 - d\phi\, I_r \qquad \text{on } \Omega.
+\end{equation}
+
+For~(1), a smooth fiber map $J_{\loc} : \Omega \to \GL(r, \bC)$ intertwines $d_{A_2}$ and $d_{A_1}$ if and only if $K := F_1^{-1} J_{\loc} F_2$ solves $dK + C_1 K - K C_2 = 0$. Taking $K := f^{-1} I_r = e^{-\phi} I_r$ (so $J_{\loc} = F_1 K F_2^{-1} = f^{-1} F_1 F_2^{-1}$) and inserting~\eqref{eq:7.13} yields
+\begin{equation}\label{eq:7.14}
+dK + C_1 K - K C_2 = -e^{-\phi} d\phi\, I_r + e^{-\phi}(C_1 - C_2) = -e^{-\phi} d\phi\, I_r + e^{-\phi} d\phi\, I_r = 0.
+\end{equation}
+Thus $d_{A_1}(J_{\loc} u) = J_{\loc}\, d_{A_2} u$ on $\Omega$. On $\Omega_-$, $\omega = 0$, $f = 1$, and $F_1 = F_2$, so $J_{\loc} = I_r$. Because $A_1, A_2$ are unitary connections, parallel transport along any smooth curve in connected $\Omega$ starting in $\Omega_-$ preserves the Hermitian inner product on both sides and is intertwined by $J_{\loc}$. Being unitary in $\Omega_-$, $J_{\loc}$ stays unitary everywhere in $\Omega$.
+
+For~(2), insert~\eqref{eq:7.13} into~\eqref{eq:7.12}, keeping matrix order exact (and using that $d\phi\, I_r$ commutes with $C_1$):
+\begin{equation}\label{eq:7.15}
+\begin{aligned}
+e^{2\omega}\Delta_{g_2, C_2} v &= \Delta_{g_1, C_1 - d\phi\, I_r} v + 2 g_1^{ab}(\partial_a\phi)\big((d_{C_1} v)_b - (\partial_b\phi)v\big) \\
+&= \Delta_{g_1, C_1} v - (\Delta_{g_1}\phi + |d\phi|_{g_1}^2)v \\
+&= \Delta_{g_1, C_1} v - f^{-1}(\Delta_{g_1} f)v,
+\end{aligned}
+\end{equation}
+using $\Delta_{g_1}(e^\phi) = e^\phi(\Delta_{g_1}\phi + |d\phi|_{g_1}^2)$. Testing~\eqref{eq:7.15} on any constant vector $v$ and applying~\eqref{eq:7.10} for $j = 1, 2$ gives
+\begin{equation}\label{eq:7.16}
+e^{2\omega} F_2^{-1} V_2 F_2 = F_1^{-1} V_1 F_1 - f^{-1}(\Delta_{g_1} f)I_r.
+\end{equation}
+From~\eqref{eq:7.3}, $F_1 = f J_{\loc} F_2$, and the scalar $f$ cancels in $F_1^{-1} V_1 F_1 = F_2^{-1} J_{\loc}^{-1} V_1 J_{\loc} F_2$. Conjugating~\eqref{eq:7.16} by $F_2$ gives $e^{2\omega} V_2 = J_{\loc}^{-1} V_1 J_{\loc} - f^{-1}(\Delta_{g_1} f)I_r$, which is~\eqref{eq:7.5}.
+\end{proof}
+
+\subsection{Curved-Metric Unique Continuation for Local Conformal Self-Diffeomorphisms}\label{subsec:schouten}
+
+Finite-type unique continuation for local conformal maps in dimension $n \ge 3$ extends Liouville's rigidity theorem to curved manifolds via the Cartan--Schouten prolongation. Since~\cite[Lemma~8.1]{Ope26a} handles only flat $\bR^n$, we include a self-contained curved-manifold proof for Theorems~\ref{thm:fixed-metric} and~\ref{thm:two-freq}.
+
+\begin{lemma}[Unique continuation for local conformal self-diffeomorphisms, $n \ge 3$]\label{lem:conformal-uc}
+Let $(M, g)$ be a smooth Riemannian manifold of dimension $n \ge 3$, let $U \subset M$ be connected and open, and let $T : U \to M$ be a smooth local diffeomorphism with $T^* g = e^{2u} g$ for some $u \in C^\infty(U; \bR)$. If $T = \Id$ on a nonempty open subset $U_0 \subset U$, then $T = \Id$ and $u \equiv 0$ on all of $U$.
+\end{lemma}
+
+\begin{proof}
+Set $\tilde{g} := T^* g = e^{2u} g$ on $U$, $\alpha := du \in \Omega^1(U)$, and let $\alpha^\sharp \in \frakX(U)$ be its $g$-dual vector field. By the Koszul formula, the difference tensor $C(X, Y) := \nabla^{\tilde{g}}_X Y - \nabla^g_X Y$ of the Levi-Civita connections is
+\begin{equation}\label{eq:7.17}
+C(X, Y) = \alpha(X)Y + \alpha(Y)X - g(X, Y)\alpha^\sharp, \qquad C^k_{ij} = \delta^k_i \alpha_j + \delta^k_j \alpha_i - g_{ij}\alpha^k.
+\end{equation}
+Since $\tilde{g} = T^* g$, $\nabla^{\tilde{g}}$ is the pullback of $\nabla^g$ by $T$: $(T^*\nabla^g)_X(dT(Y)) = dT(\nabla^{\tilde{g}}_X Y)$. For the covariant Hessian $(\nabla dT)(X, Y) := (T^*\nabla^g)_X(dT(Y)) - dT(\nabla^g_X Y)$, this gives
+\begin{equation}\label{eq:7.18}
+(\nabla dT)(X, Y) = dT\big(\alpha(X)Y + \alpha(Y)X - g(X, Y)\alpha^\sharp\big).
+\end{equation}
+
+Next compute $\widetilde{\Ric}$ of $\tilde{g} = e^{2u} g$ using $R(X, Y)Z = \nabla_X\nabla_Y Z - \nabla_Y\nabla_X Z - \nabla_{[X, Y]} Z$ and $\Ric(Y, Z) = \tr(X \mapsto R(X, Y)Z)$, so $R(\partial_l, \partial_j)\partial_m = R^k{}_{ljm}\partial_k$ and $\Ric_{jm} = R^k{}_{kjm}$. At any point of $U$ in $g$-normal coordinates, $\widetilde{R}^k{}_{ljm} - R^k{}_{ljm} = \nabla_l C^k_{jm} - \nabla_j C^k_{lm} + C^k_{ls} C^s_{jm} - C^k_{js} C^s_{lm}$. Contracting $k = l$ and using $\nabla_j\alpha_m = \nabla_m\alpha_j$ ($\alpha = du$ is closed) gives
+\[
+\nabla_k C^k_{jm} - \nabla_j C^k_{km} = \big(2\nabla_j\alpha_m - (\Delta_g u)g_{jm}\big) - n\nabla_j\alpha_m = -(n - 2)\nabla_j\alpha_m - (\Delta_g u)g_{jm},
+\]
+and for the quadratic terms (with $C^k_{ks} = n\alpha_s$),
+\[
+C^k_{ks} C^s_{jm} = 2n\alpha_j\alpha_m - n|\alpha|_g^2 g_{jm}, \qquad C^k_{js} C^s_{km} = (n + 2)\alpha_j\alpha_m - 2|\alpha|_g^2 g_{jm}.
+\]
+Subtracting gives
+\begin{equation}\label{eq:7.19}
+\widetilde{\Ric}_{jm} = \Ric_{jm} - (n - 2)\big(\nabla_j\alpha_m - \alpha_j\alpha_m\big) - \big(\Delta_g u + (n - 2)|\alpha|_g^2\big)g_{jm}.
+\end{equation}
+Taking the $g$-trace of~\eqref{eq:7.19} with $\widetilde{R} = e^{-2u} g^{jm}\widetilde{\Ric}_{jm}$ yields
+\begin{equation}\label{eq:7.20}
+e^{2u}\widetilde{R} = R - 2(n - 1)\Delta_g u - (n - 1)(n - 2)|\alpha|_g^2.
+\end{equation}
+For $n \ge 3$, define the Schouten tensor $\Sch_g := \frac{1}{n-2}(\Ric - \frac{R}{2(n-1)}g)$ and $\widetilde{\Sch}$ for $\tilde{g} = T^* g$. Since $\frac{1}{2(n-1)}\widetilde{R}\,\tilde{g} = \frac{1}{2(n-1)}(e^{2u}\widetilde{R})g$, subtracting $\frac{1}{2(n-1)} g_{jm}$ times~\eqref{eq:7.20} from~\eqref{eq:7.19} and dividing by $n - 2 \neq 0$ produces
+\begin{equation}\label{eq:7.21}
+\widetilde{\Sch}_{jm} - (\Sch_g)_{jm} = -\nabla_j\alpha_m + \alpha_j\alpha_m - \frac{1}{2}|\alpha|_g^2 g_{jm}.
+\end{equation}
+By diffeomorphism naturality, $\widetilde{\Sch} = T^*\Sch_g$, where $(T^*\Sch_g)(X, Y) = (\Sch_g)_{T(x)}(dT_x(X), dT_x(Y))$. Rearranging~\eqref{eq:7.21} yields the prolongation identity
+\begin{equation}\label{eq:7.22}
+\nabla\alpha = \Sch_g - T^*\Sch_g + \alpha\otimes\alpha - \frac{1}{2}|\alpha|_g^2 g.
+\end{equation}
+
+Let $\gamma : [0, 1] \to U$ be any smooth curve with $\gamma(0) \in U_0$. Put $Z(s) := (T(\gamma(s)), \allowbreak dT_{\gamma(s)}, u(\gamma(s)), \alpha_{\gamma(s)})$ in the jet bundle over $\gamma(s)$ ($T(\gamma(s)) \in M$, $dT_{\gamma(s)} \in \Hom(T_{\gamma(s)} M, \allowbreak T_{T(\gamma(s))} M)$, $u(\gamma(s)) \in \bR$, $\alpha_{\gamma(s)} \in T^*_{\gamma(s)} M$). By~\eqref{eq:7.18}, $du = \alpha$, and~\eqref{eq:7.22}, $Z(s)$ obeys the closed smooth first-order ODE system
+\begin{equation}\label{eq:7.23}
+\begin{aligned}
+\frac{d}{ds} T(\gamma(s)) &= dT_{\gamma(s)}(\dot{\gamma}(s)), \\
+\frac{D}{ds}(dT_{\gamma(s)})(\cdot) &= dT_{\gamma(s)}\big(\alpha(\dot{\gamma}(s))(\cdot) + \alpha(\cdot)\dot{\gamma}(s) - g(\dot{\gamma}(s), \cdot)\alpha^\sharp\big), \\
+\frac{d}{ds} u(\gamma(s)) &= \alpha_{\gamma(s)}(\dot{\gamma}(s)), \\
+\frac{D}{ds}\alpha_{\gamma(s)}(\cdot) &= \Big((\Sch_g)_{\gamma(s)} - (T^*\Sch_g)_{\gamma(s)} + \alpha_{\gamma(s)}\otimes\alpha_{\gamma(s)} - \frac{1}{2}|\alpha_{\gamma(s)}|_g^2 g_{\gamma(s)}\Big)(\dot{\gamma}(s), \cdot).
+\end{aligned}
+\end{equation}
+The trivial jet $Z_0(s) := (\gamma(s), \Id_{T_{\gamma(s)} M}, 0, 0)$ also solves~\eqref{eq:7.23} because $\Sch_g - \Id^*\Sch_g = 0$. Since $T = \Id$ on $U_0 \ni \gamma(0)$, $Z(0) = Z_0(0)$. Let $I_* := \{s \in [0, 1] : Z(s) = Z_0(s)\}$; then $0 \in I_*$ and $I_*$ is closed by continuity. At any $s_* \in I_*$, $T(\gamma(s_*)) = \gamma(s_*)$, so working in one chart around $\gamma(s_*)$ for source and target and applying Picard--Lindel\"of uniqueness to~\eqref{eq:7.23} shows $I_*$ is open in $[0, 1]$. Hence $I_* = [0, 1]$. Because $U$ is connected, joining any point to $U_0$ by a smooth curve gives $T = \Id$ and $u \equiv 0$ throughout $U$.
+\end{proof}
+
+\subsection{Local Elimination of \texorpdfstring{$\omega$}{omega} Across All Four Theorems}\label{subsec:elim}
+
+\begin{proposition}[Exact local extension at a touching frontier point in Theorems~\ref{thm:q0}--\ref{thm:two-freq}]\label{prop:local-elim}
+Suppose the maximal match $(\Phi, J)$ on $W \subset N_2^\circ$ has a nonempty interior frontier, and let $p \in \partial W \cap N_2^\circ$ be a touching frontier point with touching ball inside $W$, limiting partner $q \in N_1^\circ$, and limiting unitary $J_0 \in \Ugrp(E_2|_p, E_1|_q)$ from Proposition~\ref{prop:frontier}. Then in each of Theorems~\ref{thm:q0}--\ref{thm:two-freq}, there exist a connected open neighborhood $U_p \subset N_2^\circ$ of $p$, a smooth isometry $\Phi_{\loc} : (U_p, g_2) \to (\Phi_{\loc}(U_p), g_1) \subset N_1^\circ$, and a smooth unitary bundle isomorphism $J_{\loc} : E_2|_{U_p} \to \Phi_{\loc}^* E_1|_{U_p}$ such that:
+\begin{enumerate}
+\item $g_2 = \Phi_{\loc}^* g_1$, $d_{\Phi_{\loc}^* A_1} \circ J_{\loc} = J_{\loc} \circ d_{A_2}$, and $Q_2 = J_{\loc}^{-1}(\Phi_{\loc}^* Q_1) J_{\loc}$ on $U_p$ (with $\Phi_{\loc} = \Id_{U_p}$ in Theorem~\ref{thm:fixed-metric});
+\item for every source $f \in C_c^\infty(U_0; \bC^r)$ and every $\lambda \in \cS$, $J_{\loc}(x) I_{2, \lambda}(x) f = I_{1, \lambda}(\Phi_{\loc}(x)) f$ for all $x \in U_p$;
+\item $(\Phi_{\loc}, J_{\loc})$ agrees with $(\Phi, J)$ on every component of $U_p \cap W$, strictly enlarging $W$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We verify~(1) in three structural cases and then prove~(2) and~(3) uniformly.
+
+\smallskip\noindent
+\emph{Case 1: Constant normalized trace (Theorems~\ref{thm:q0} and~\ref{thm:const-trace}).} Applying Propositions~\ref{prop:frontier} and~\ref{prop:local-conf} at the given frequency $\lambda$, the contact charts $(U_2, y)$ about $p$ and $(U_1, x)$ about $q$ define $\Phi_{\loc} := x^{-1} \circ y$ on a connected neighborhood $U_p = y^{-1}(\Omega_0)$ of $p$, meeting $W$ in a nonempty connected open subset $U_- := y^{-1}(\Omega_-)$ where $\Phi_{\loc} = \Phi$. On $U_p$, $g_2 = e^{2\omega}\Phi_{\loc}^* g_1$ and the normalized harmonic-frame operators agree. Pulling $(g_1, A_1, Q_1)$ back to $U_p$ via $\Phi_{\loc}$ (writing $\widetilde{g}_1 := \Phi_{\loc}^* g_1$) and applying Lemma~\ref{lem:conf-intertwine} gives a unitary map $J_{\loc} = f^{-1} F_1 F_2^{-1}$ ($f = e^\phi$, $\phi = \frac{n-2}{2}\omega$) satisfying~\eqref{eq:7.4} and~\eqref{eq:7.5}. Taking $\frac{1}{r}\tr$ of~\eqref{eq:7.5} and using $\frac{1}{r}\tr Q_1 = \frac{1}{r}\tr Q_2 \equiv c_0$ with $\tr(J_{\loc}^{-1}(\Phi_{\loc}^* Q_1) J_{\loc}) = \tr(\Phi_{\loc}^* Q_1)$ yields
+\[
+e^{2\omega}(c_0 - \lambda) = (c_0 - \lambda) - f^{-1}\Delta_{\widetilde{g}_1} f.
+\]
+Multiplying by $f > 0$ and substituting $e^{2\omega} = f^{4/(n-2)}$ gives
+\begin{equation}\label{eq:7.24}
+\Delta_{\widetilde{g}_1} f + (c_0 - \lambda)\big(f^{\frac{n+2}{n-2}} - f\big) = 0 \qquad \text{on } U_p.
+\end{equation}
+Set $\psi := f - 1 \in C^\infty(U_p; \bR)$ and $q_n := \frac{n+2}{n-2} > 1$. By the fundamental theorem of calculus,
+\begin{equation}\label{eq:7.25}
+f^{q_n} - f = (1 + \psi)^{q_n} - (1 + \psi) = \psi\int_0^1 \Big(q_n(1 + t\psi)^{q_n - 1} - 1\Big)\, dt.
+\end{equation}
+Since $f = 1 + \psi > 0$ on $U_p$, $1 + t\psi = (1 - t) + t f > 0$ for $t \in [0, 1]$, so $m_0(x) := (c_0 - \lambda)\int_0^1 (q_n(1 + t\psi(x))^{q_n - 1} - 1)\, dt$ is smooth on $U_p$. Thus $\psi$ solves the linear smooth elliptic equation
+\begin{equation}\label{eq:7.26}
+\Delta_{\widetilde{g}_1}\psi + m_0(x)\psi = 0 \qquad \text{on } U_p
+\end{equation}
+and vanishes on $U_- \subset U_p$. By open-set unique continuation~\cite[Chapter~XXVIII]{Hor85}, $\psi \equiv 0$ on $U_p$. Hence $f \equiv 1$, $\omega \equiv 0$, $g_2 = \Phi_{\loc}^* g_1$, and~\eqref{eq:7.5} reduces to $Q_2 = J_{\loc}^{-1}(\Phi_{\loc}^* Q_1) J_{\loc}$. (When $c_0 = \lambda$, in particular in Theorem~\ref{thm:q0} where $c_0 = \lambda = 0$,~\eqref{eq:7.26} is simply $\Delta_{\widetilde{g}_1}\psi = 0$.)
+
+\smallskip\noindent
+\emph{Case 2: Fixed metric (Theorem~\ref{thm:fixed-metric}).} Here $M_1 = M_2 = M$, $g_1 = g_2 = g$, the same exterior metric extension sits on $E$ so $N_1 = N_2 = N$ has one common metric $g$, and the maximal match $(\Id_W, J)$ has base map $\Phi = \Id_W$ from Section~\ref{sec:exterior}. At $p \in \partial W \cap N^\circ$, the limiting partner is $q = p$. Propositions~\ref{prop:frontier} and~\ref{prop:local-conf} give a connected neighborhood $U_p = y^{-1}(\Omega_0) \subset N^\circ$ of $p$ (meeting $W$ in a nonempty open set $U_- \subset U_p \cap W$) and the local diffeomorphism $T := x^{-1} \circ y : U_p \to N^\circ$ comparing the two source-solution charts, obeying $T|_{U_-} = \Id_{U_-}$ and $T^* g = e^{-2\omega} g$ on $U_p$, while the normalized harmonic-frame operators agree under $T$. (Even though $g$ is fixed on $N$, the coordinate map $T$ from the two source-solution charts is initially known only to be conformal, not equal to $\Id$.) Applying Lemma~\ref{lem:conformal-uc} to $T : (U_p, g) \to (N^\circ, g)$ forces $T \equiv \Id_{U_p}$ and $\omega \equiv 0$ on $U_p$. Lemma~\ref{lem:conf-intertwine} with $\omega \equiv 0$ ($f \equiv 1$) then gives the unitary map $J_{\loc} = F_1 F_2^{-1}$ over $\Id_{U_p}$ satisfying $d_{A_1} \circ J_{\loc} = J_{\loc} \circ d_{A_2}$ and $Q_2 = J_{\loc}^{-1} Q_1 J_{\loc}$ on $U_p$.
+
+\smallskip\noindent
+\emph{Case 3: Two distinct frequencies (Theorem~\ref{thm:two-freq}).} Here $(\Phi, J)$ on $W \subset N_2^\circ$ is the joint two-frequency match of Section~\ref{sec:exterior}, preserving $(g, A, Q)$ and satisfying $J(x) I_{2, \lambda_k}(x) = I_{1, \lambda_k}(\Phi(x))$ for both $k = 1, 2$ on $W$. At $p \in \partial W \cap N_2^\circ$, the first-frequency evaluations fix the unique limits $q = \lim_{x \to p}\Phi(x) \in N_1^\circ$ and $J_0 = \lim_{x \to p} J(x) \in \Ugrp(E_2|_p, E_1|_q)$. By continuity up to $p$ and $q$, the same $(q, J_0)$ also obeys $J_0 I_{2, \lambda_2}(p) = I_{1, \lambda_2}(q)$, and $G_{1, \lambda_k}(\Phi(x), \Phi(y)) = J(x) G_{2, \lambda_k}(x, y) J(y)^*$ holds on $W \times W \setminus \diag$ for each $k = 1, 2$.
+
+Run the local continuation engine (Sections~\ref{sec:frontier}--\ref{sec:moments}, Proposition~\ref{prop:local-conf}) separately for $k = 1$ (at $\lambda_1$) and for $k = 2$ (at $\lambda_2$) at the same touching ball inside $W$ and pair $(p, q)$. For each $k = 1, 2$, this gives an open neighborhood $U_p^{(k)} \subset N_2^\circ$ of $p$, a smooth local diffeomorphism $T_k : U_p^{(k)} \to N_1^\circ$ with $T_k(p) = q$, a smooth real function $\omega_k \in C^\infty(U_p^{(k)}; \bR)$, and (via Lemma~\ref{lem:conf-intertwine}) a smooth unitary bundle isomorphism $J^{(k)} : E_2|_{U_p^{(k)}} \to T_k^* E_1|_{U_p^{(k)}}$ such that $T_k = \Phi$, $\omega_k = 0$, $J^{(k)} = J$ on the known side in $U_p^{(k)} \cap W$, $g_2 = e^{2\omega_k} T_k^* g_1$, $d_{T_k^* A_1} \circ J^{(k)} = J^{(k)} \circ d_{A_2}$, and
+\begin{equation}\label{eq:7.27}
+e^{2\omega_k}(Q_2 - \lambda_k I_r) = (J^{(k)})^{-1}(T_k^*(Q_1 - \lambda_k I_r)) J^{(k)} - f_k^{-1}(\Delta_{T_k^* g_1} f_k) I_r, \qquad f_k := e^{\frac{n-2}{2}\omega_k},
+\end{equation}
+on $U_p^{(k)}$.
+
+Pick a connected open neighborhood $U_p \subset U_p^{(1)} \cap U_p^{(2)}$ of $p$ small enough that $T_1$ is a diffeomorphism onto $V' := T_1(U_p) \subset N_1^\circ$ and $U_p \cap W$ contains a nonempty open set $U_-$ inside the touching ball. On $V'$, set
+\begin{equation}\label{eq:7.28}
+\Psi := T_2 \circ T_1^{-1} : V' \to N_1^\circ.
+\end{equation}
+From $T_1^* g_1 = e^{-2\omega_1} g_2$ and $T_2^* g_1 = e^{-2\omega_2} g_2$ on $U_p$, pulling $g_1$ back by $\Psi$ gives
+\begin{equation}\label{eq:7.29}
+\Psi^* g_1 = (T_1^{-1})^*(T_2^* g_1) = (T_1^{-1})^*\big(e^{2(\omega_1 - \omega_2)} T_1^* g_1\big) = e^{2(\omega_1 - \omega_2)\circ T_1^{-1}} g_1 \qquad \text{on } V'.
+\end{equation}
+On $U_-$, $T_1 = T_2 = \Phi$, so $\Psi$ fixes the nonempty open set $T_1(U_-) \subset V'$. Lemma~\ref{lem:conformal-uc} applied to $\Psi : (V', g_1) \to (N_1^\circ, g_1)$ forces $\Psi \equiv \Id_{V'}$ and $(\omega_1 - \omega_2) \circ T_1^{-1} \equiv 0$ on $V'$. Hence on $U_p$,
+\begin{equation}\label{eq:7.30}
+T_1 \equiv T_2 =: \Phi_{\loc}, \qquad \omega_1 \equiv \omega_2 =: \omega, \qquad f_1 \equiv f_2 =: f.
+\end{equation}
+Since $J^{(1)}$ and $J^{(2)}$ intertwine the same connections $(A_2, \Phi_{\loc}^* A_1)$ on connected $U_p$ and match on $U_-$, parallel transport along paths from $U_-$ gives $J^{(1)} \equiv J^{(2)} =: J_{\loc}$ on $U_p$. Inserting~\eqref{eq:7.30} and $J^{(1)} = J^{(2)} = J_{\loc}$ into~\eqref{eq:7.27} for $k = 1, 2$ and subtracting the $k = 2$ equation from the $k = 1$ equation cancels $Q_2$, $J_{\loc}^{-1}(\Phi_{\loc}^* Q_1) J_{\loc}$, and $-f^{-1}(\Delta_{\Phi_{\loc}^* g_1} f) I_r$, leaving
+\begin{equation}\label{eq:7.31}
+e^{2\omega}(\lambda_2 - \lambda_1) I_r = (\lambda_2 - \lambda_1) I_r \qquad \text{on } U_p.
+\end{equation}
+Since $\lambda_1 \neq \lambda_2$ and $\omega$ is real, $\omega \equiv 0$ on $U_p$. Thus $f \equiv 1$, $g_2 = \Phi_{\loc}^* g_1$, and~\eqref{eq:7.27} gives $Q_2 = J_{\loc}^{-1}(\Phi_{\loc}^* Q_1) J_{\loc}$ on $U_p$, completing~(1) in all four theorems.
+
+\smallskip\noindent
+\emph{Proof of~(2) and~(3).} Take any $f \in C_c^\infty(U_0; \bC^r)$ and any $\lambda \in \cS$. Both $U_p$ and $\Phi_{\loc}(U_p)$ avoid $\overline{U_0}$ (Proposition~\ref{prop:frontier}), so $w_{2, \lambda, f} = I_{2, \lambda}(\cdot) f$ solves $L_{2, \lambda} w_{2, \lambda, f} = 0$ on $U_p$, and by~(1) the transported section $\widetilde{w}_{1, \lambda, f} := J_{\loc}^{-1}(w_{1, \lambda, f} \circ \Phi_{\loc})$ solves the same homogeneous system on $U_p$. Their difference vanishes on the open set $U_- \subset U_p \cap W$ where $(\Phi_{\loc}, J_{\loc}) = (\Phi, J)$, so open-set unique continuation~\cite[Chapter~XXVIII]{Hor85} forces $\widetilde{w}_{1, \lambda, f} = w_{2, \lambda, f}$ on $U_p$, proving~(2).
+
+For~(3), take any $x \in U_p \cap W$ (possibly in a component disjoint from $U_-$) and any $\lambda \in \cS$. Combining~(2) with~\eqref{eq:3.5} gives
+\begin{equation}\label{eq:7.32}
+I_{1, \lambda}(\Phi_{\loc}(x)) = J_{\loc}(x) I_{2, \lambda}(x) = J_{\loc}(x) J(x)^{-1} I_{1, \lambda}(\Phi(x)).
+\end{equation}
+If $\Phi_{\loc}(x) \neq \Phi(x)$,~\eqref{eq:7.32} would contradict joint two-point surjectivity in Lemma~\ref{lem:eval-jets}. Thus $\Phi_{\loc}(x) = \Phi(x)$, and single-point surjectivity of $I_{2, \lambda}(x)$ then forces $J_{\loc}(x) = J(x)$. Hence $(\Phi_{\loc}, J_{\loc})$ glues cleanly with $(\Phi, J)$ across all of $U_p \cap W$, extending the match strictly past $p$.
+\end{proof}
+
+\section{Global Interior Filling, Boundary Completion, and Proofs of \texorpdfstring{Theorems~\ref{thm:q0}--\ref{thm:two-freq}}{Theorems 1.1--1.4}}\label{sec:global}
+
+We now extend the maximal match across $N_2^\circ$, complete it smoothly up to $\partial N_2$, recover $M_1, M_2$, and verify the boundary identification on every component of $\Gamma$, allowing arbitrary unknown manifold topology and nontrivial Hermitian bundles.
+
+\begin{proposition}[Global interior identification, adapted from {\cite[Proposition~7.2]{Ope26b}}]\label{prop:global-int}
+In each of Theorems~\ref{thm:q0}--\ref{thm:two-freq}, the maximal match $(\Phi, J)$ is defined on all of $N_2^\circ$, and $\Phi : (N_2^\circ, g_2) \to (N_1^\circ, g_1)$ is a surjective smooth isometry covered by a smooth unitary bundle isomorphism $J : E_2|_{N_2^\circ} \to \Phi^* E_1|_{N_2^\circ}$ intertwining the connections and potentials (with $\Phi = \Id_{N^\circ}$ in Theorem~\ref{thm:fixed-metric}).
+\end{proposition}
+
+\begin{proof}
+The maximal domain $W \subset N_2^\circ$ is nonempty (containing $E$) and open. If $\partial W \cap N_2^\circ$ were nonempty, Proposition~\ref{prop:frontier} and Proposition~\ref{prop:local-elim} would extend the match strictly onto $W \cup U_p$, contradicting maximality of $W$ (Lemma~\ref{lem:max-match}). Connectedness of $N_2^\circ$ gives $W = N_2^\circ$, so $\Phi : N_2^\circ \to N_1^\circ$ is an injective smooth local isometry (Lemma~\ref{lem:max-match}), hence a diffeomorphism onto its open image $\Phi(N_2^\circ) \subset N_1^\circ$.
+
+To check that $\Phi(N_2^\circ)$ is closed in $N_1^\circ$, take $\{p_k\} \subset N_2^\circ$ with $q_k := \Phi(p_k) \to q \in N_1^\circ$. Consider the smooth unitary homomorphism bundle
+\begin{equation}\label{eq:8.1}
+\Ugrp(E_2, E_1) \longrightarrow N_2 \times N_1,
+\end{equation}
+whose fiber over $(x, y)$ is the compact torsor $\Ugrp((E_2|_x, h_2), (E_1|_y, h_1)) \cong \Ugrp(r)$. Since $N_2 \times N_1$ and $\Ugrp(r)$ are compact, $\Ugrp(E_2, E_1)$ is compact. Along a subsequence of $\{(p_k, q_k, J(p_k))\}$, $p_k \to p \in N_2$ and $J(p_k) \to J_0 \in \Ugrp(E_2|_p, E_1|_q)$. Fixing $\lambda \in \cS$, smooth Dirichlet regularity up to $\partial N_j$ lets one pass to the limit in $J(p_k) I_{2, \lambda}(p_k) f = I_{1, \lambda}(q_k) f$:
+\begin{equation}\label{eq:8.2}
+J_0 I_{2, \lambda}(p) f = I_{1, \lambda}(q) f \qquad \forall\, f \in C_c^\infty(U_0; \bC^r).
+\end{equation}
+If $p \in \partial N_2$, then $I_{2, \lambda}(p) = 0$ while $I_{1, \lambda}(q)$ is surjective by Lemma~\ref{lem:eval-jets} ($q \in N_1^\circ$), contradicting~\eqref{eq:8.2}. Thus $p \in N_2^\circ$, and continuity gives $\Phi(p) = q \in \Phi(N_2^\circ)$. Connectedness of $N_1^\circ$ forces $\Phi(N_2^\circ) = N_1^\circ$.
+\end{proof}
+
+\begin{proposition}[Smooth boundary completion and recovery of the original manifolds, adapted from {\cite[Proposition~7.3]{Ope26b}}]\label{prop:boundary-comp}
+The interior maps $(\Phi, J)$ of Proposition~\ref{prop:global-int} extend uniquely to a smooth diffeomorphism $\Phi : N_2 \to N_1$ and a smooth unitary bundle isomorphism $J : (E_2, h_2) \to \Phi^*(E_1, h_1)$ over $N_2$ satisfying $g_2 = \Phi^* g_1$, $d_{\Phi^* A_1} \circ J = J \circ d_{A_2}$, and $Q_2 = J^{-1}(\Phi^* Q_1) J$ on all of $N_2$. Moreover, $\Phi(M_2) = M_1$, and restricting $(\Phi, J)$ to $M_2$ gives a smooth diffeomorphism $\Phi : M_2 \to M_1$ and smooth unitary bundle isomorphism $J : E_2|_{M_2} \to \Phi^*(E_1|_{M_1})$ fixing the attachment patch $P = \{b > 0\} \subset \Gamma$ with $J|_P = I$.
+\end{proposition}
+
+\begin{proof}
+Since $\Phi : (N_2^\circ, g_2) \to (N_1^\circ, g_1)$ is a surjective smooth isometry, it is an isometry of the intrinsic length metrics $d_{N_2^\circ}$ and $d_{N_1^\circ}$. On any compact smooth Riemannian manifold $N_j$ with smooth boundary, pushing curves slightly inward along a boundary collar identifies the metric completion of $(N_j^\circ, d_{N_j^\circ})$ canonically with $N_j$. Hence $\Phi$ and $\Phi^{-1}$ extend uniquely to mutually inverse homeomorphisms between $N_2$ and $N_1$ mapping $\partial N_2$ onto $\partial N_1$.
+
+Next we show smoothness up to $\partial N_2$. We do this without global trivializations. Let $s_j(x) := \dist_{g_j}(x, \partial N_j)$. Fix $s_0 > 0$ small, and let $C_j := \{x \in N_j : 0 \le s_j(x) \le s_0\}$ be the inward collar. On $C_j$ the function $s_j$ is smooth with $|\nabla_{g_j} s_j|_{g_j} = 1$. Let $\eta_j : \partial N_j \times [0, s_0] \to C_j$ be the inward unit normal geodesic flow. It is defined by $\partial_t\eta_j(z, t) = \nabla_{g_j} s_j(\eta_j(z, t))$ and $\eta_j(z, 0) = z$, and it is a smooth diffeomorphism. Now $\Phi$ preserves intrinsic distance and maps $\partial N_2$ onto $\partial N_1$. Hence $s_1 \circ \Phi = s_2$ on $N_2$. For the same reason, on $\{0 < s_2 \le s_0\}$ the isometry $\Phi$ intertwines $\nabla_{g_2} s_2$ and $\nabla_{g_1} s_1$. Write $\Phi_{s_0} : \{s_2 = s_0\} \to \{s_1 = s_0\}$ for the smooth restriction of $\Phi$. Write $\pi_1 : C_1 \to \partial N_1$ for the nearest-point projection $\eta_1(w, s) \mapsto w$. Then for every $x = \eta_2(z, t) \in C_2$ with $t \in (0, s_0]$ one has
+\begin{equation}\label{eq:8.3}
+\Phi(\eta_2(z, t)) = \eta_1\Big(\pi_1\big(\Phi_{s_0}(\eta_2(z, s_0))\big),\; t\Big).
+\end{equation}
+The right-hand side of~\eqref{eq:8.3} is smooth down to $t = 0$ and agrees with $\Phi$ at $t = 0$ by continuity, and the same formula holds for $\Phi^{-1}$. Thus $\Phi : N_2 \to N_1$ is a smooth diffeomorphism up to $\partial N_2$.
+
+Similarly, for $z \in \partial N_2$ and $t \in [0, s_0]$, let $\Pi_{2, z}^{s_0 \to t} : E_2|_{\eta_2(z, s_0)} \to E_2|_{\eta_2(z, t)}$ be $A_2$-parallel transport along $s \mapsto \eta_2(z, s)$ from $s_0$ to $t$, and let $\Pi_{1, w}^{s_0 \to t}$ be $A_1$-parallel transport along $s \mapsto \eta_1(w, s)$ on $N_1$. Both families are smooth unitary bundle isomorphisms down to $t = 0$. Since $J$ intertwines $A_2$ and $\Phi^* A_1$ on $N_2^\circ$, it intertwines parallel transport along matched normal geodesics, so for $t \in (0, s_0]$,
+\begin{equation}\label{eq:8.4}
+J(\eta_2(z, t)) = \Pi_{1, \Phi(z)}^{s_0 \to t} \circ J(\eta_2(z, s_0)) \circ \big(\Pi_{2, z}^{s_0 \to t}\big)^{-1}.
+\end{equation}
+The right-hand side of~\eqref{eq:8.4} is smooth up to $t = 0$ and unitary everywhere, yielding the unique smooth unitary extension $J : (E_2, h_2) \to \Phi^*(E_1, h_1)$ up to $\partial N_2$ (with inverse built the same way). By continuity from $N_2^\circ$, $g_2 = \Phi^* g_1$, $d_{\Phi^* A_1} \circ J = J \circ d_{A_2}$, and $Q_2 = J^{-1}(\Phi^* Q_1) J$ hold throughout $N_2$.
+
+Finally, $(\Phi, J) = (\Id, I)$ on $E$, hence by continuity on $\overline{E}$ (in particular on $P = \{b > 0\} \subset \overline{E} \cap \partial M_j$). Because $M_j^\circ = N_j^\circ \setminus \overline{E}$ and $\Phi : N_2^\circ \to N_1^\circ$ is a bijection fixing $\overline{E} \cap N_2^\circ$, one gets $\Phi(M_2^\circ) = M_1^\circ$, and taking closures gives $\Phi(M_2) = M_1$.
+\end{proof}
+
+\begin{proposition}[Recovery on every component of $\Gamma$, adapted from {\cite[Proposition~7.3]{Ope26b}}]\label{prop:all-gamma}
+The restricted smooth diffeomorphism $\Phi : M_2 \to M_1$ and unitary bundle isomorphism $J : E_2|_{M_2} \to \Phi^*(E_1|_{M_1})$ of Proposition~\ref{prop:boundary-comp} satisfy $\Phi|_\Gamma = \Id$ and $J|_\Gamma = I$ across the entire measured patch $\Gamma$, including any connected component of $\Gamma$ disjoint from $P$.
+\end{proposition}
+
+\begin{proof}
+Pick any $f \in C_c^\infty(\Gamma; E|_\Gamma)$ and a spectral parameter $\lambda$ in the theorem's hypothesis ($\lambda = 0$ in Theorem~\ref{thm:q0}; the given $\lambda$ in Theorems~\ref{thm:fixed-metric}--\ref{thm:const-trace}; $\lambda_1$ in Theorem~\ref{thm:two-freq}). Let $u_j \in C^\infty(M_j; E_j)$ solve $(L_{g_j, A_j, Q_j} - \lambda I_r) u_j = 0$ on $M_j$ with trace $u_j|_{\partial M_j} = f$ (extended by zero outside $\Gamma$), and put
+\begin{equation}\label{eq:8.5}
+\widetilde{u}_1 := J^{-1}(u_1 \circ \Phi) \in C^\infty(M_2; E_2).
+\end{equation}
+By Proposition~\ref{prop:boundary-comp}, $(L_{g_2, A_2, Q_2} - \lambda I_r)\widetilde{u}_1 = 0$ on $M_2$. On $P \subset \Gamma$, $\Phi|_P = \Id$ and $J|_P = I$, so $\widetilde{u}_1|_P = u_1|_P = f|_P = u_2|_P$. Testing $\langle \Lambda_{1, \lambda, \Gamma} f, \tilde{f} \rangle = \langle \Lambda_{2, \lambda, \Gamma} f, \tilde{f} \rangle$ against arbitrary $\tilde{f} \in C_c^\infty(P; E|_P)$ equates the normal flux densities on $P$:
+\begin{equation}\label{eq:8.6}
+(\nabla^{A_1}_{\nu_{g_1}} u_1)\, dS_{g_1} = (\nabla^{A_2}_{\nu_{g_2}} u_2)\, dS_{g_2} \qquad \text{on } P.
+\end{equation}
+Because $g_2 = \Phi^* g_1$, $\Phi|_P = \Id$, and $J|_P = I$, one has $dS_{g_1} = dS_{g_2}$ and $\Phi_* \nu_{g_2} = \nu_{g_1}$ on $P$, giving $\nabla^{A_2}_{\nu_{g_2}}\widetilde{u}_1|_P = J^{-1}(\nabla^{A_1}_{\nu_{g_1}} u_1 \circ \Phi)|_P = \nabla^{A_2}_{\nu_{g_2}} u_2|_P$. Thus $\widetilde{u}_1 - u_2$ solves the homogeneous system on $M_2$ with zero Cauchy data on $P \subset \partial M_2$. Extending the coefficients smoothly and extending $\widetilde{u}_1 - u_2$ by zero across $P$ yields a distributional solution with zero jump by Green's formula; elliptic regularity and open-set unique continuation~\cite[Chapter~XXVIII]{Hor85} force $\widetilde{u}_1 = u_2$ throughout $M_2$.
+
+Taking traces on $\partial M_2$ gives
+\begin{equation}\label{eq:8.7}
+J(x) f(x) = f(\Phi(x)) \qquad \forall\, x \in \partial M_2,\; \forall\, f \in C_c^\infty(\Gamma; E|_\Gamma)
+\end{equation}
+(extending $f$ by zero outside $\Gamma$). If $\Phi(x) \neq x$ for some $x \in \Gamma$, pick $f \in C_c^\infty(\Gamma; E|_\Gamma)$ supported in a small neighborhood of $x$ inside $\Gamma$ missing $\Phi(x)$ with $f(x) \neq 0$; then $J(x) f(x) = 0$, contradicting unitarity of $J(x)$. Thus $\Phi(x) = x$ for every $x \in \Gamma$, and~\eqref{eq:8.7} then yields $J(x) v = v$ for all $v \in E|_x$, so $J|_\Gamma = I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:q0}, \ref{thm:fixed-metric}, \ref{thm:const-trace}, and~\ref{thm:two-freq}]
+Assume the hypotheses of any one of Theorems~\ref{thm:q0}--\ref{thm:two-freq}. The proof has five steps.
+
+First, Proposition~\ref{prop:full-jets} recovers all Taylor jets of $(g_j, A_j, Q_j)$ on $\Gamma$. The jets are taken in boundary normal coordinates and in inward-parallel unitary frames. In Theorem~\ref{thm:two-freq} this step also uses the finite-order log-determinant normalization and the difference $\widehat{V}_{\lambda_1} - \widehat{V}_{\lambda_2}$.
+
+Second, Section~\ref{sec:exterior} attaches a common smooth exterior cap $E$. The cap is thin enough that it preserves Dirichlet invertibility for every $\lambda \in \cS$ (Lemma~\ref{lem:common-cap}). That section then does three things. It proves $G_{1, \lambda} = G_{2, \lambda}$ on $E \times E$ by a non-coercive weak transmission argument (Proposition~\ref{prop:ext-green}). It establishes value and harmonic two-jet surjectivity in arbitrary rank (Lemma~\ref{lem:eval-jets}). Finally, it constructs the unique maximal match $(\Phi, J)$ on $W \subset N_2^\circ$ (Lemma~\ref{lem:max-match}). In Theorem~\ref{thm:fixed-metric} the match has $\Phi = \Id_W$. In Theorem~\ref{thm:two-freq} it uses joint two-frequency evaluation identities.
+
+Third, suppose that $\partial W \cap N_2^\circ$ were nonempty. Then Proposition~\ref{prop:frontier} would select a touching frontier point. Sections~\ref{sec:frontier}--\ref{sec:moments} would give local conformal equivalence across that point, together with equality of the normalized harmonic-frame operators (Proposition~\ref{prop:local-conf}). Next, Proposition~\ref{prop:local-elim} would eliminate $\omega$ and enlarge $W$. This contradicts maximality. Proposition~\ref{prop:global-int} therefore gives $W = N_2^\circ$. It also makes $(\Phi, J)$ a surjective interior isometry and unitary bundle isomorphism.
+
+Fourth, Proposition~\ref{prop:boundary-comp} extends $(\Phi, J)$ smoothly to $\partial N_2$. It also recovers $\Phi(M_2) = M_1$, with $(g, A, Q)$ preserved. Then Proposition~\ref{prop:all-gamma} proves $\Phi|_\Gamma = \Id$ and $J|_\Gamma = I$ on all of $\Gamma$.
+
+Fifth, the collar extension of Section~\ref{sec:exterior} left the original bundles unchanged. It also left their boundary identification on $\Gamma$ unchanged. So the restricted pair $(\Phi, J)$ gives the global diffeomorphism and unitary bundle isomorphism claimed in Theorems~\ref{thm:q0}--\ref{thm:two-freq}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+We close with three questions left open by Theorems~\ref{thm:q0}--\ref{thm:two-freq}.
+
+\begin{openquestion}[Finite Regularity of Metrics, Bundles, and Potentials]\label{oq:regularity}
+Theorems~\ref{thm:q0}--\ref{thm:two-freq} assume $C^\infty$ regularity of $(M, g, E, h, A, Q)$ up to $\partial M$. What is the minimal finite regularity threshold (such as $C^{k, \alpha}$ metrics, $L^p$ or $C^k$ connections, and $L^\infty$ potentials) at which one-patch anisotropic uniqueness still holds in dimension $n \ge 3$?
+\end{openquestion}
+
+\begin{openquestion}[Non-Unitary Connections and Non-Hermitian Matrix Potentials on General Smooth Manifolds]\label{oq:nonunitary}
+Ceki\'c~\cite{Cek24} proved full-boundary uniqueness for general $\GL(r, \bC)$ connections and possibly non-Hermitian matrix potentials on trivial bundles over geometries conformal to subdomains of $\bR^2 \times M_0$. Does one-patch uniqueness extend to non-unitary $\GL(r, \bC)$ connections and non-Hermitian matrix potentials on arbitrary compact smooth $n$-manifolds ($n \ge 3$) without conformal-product hypotheses?
+\end{openquestion}
+
+\begin{openquestion}[Quantitative Stability for One-Patch Anisotropic Bundle Recovery]\label{oq:stability}
+Can the continuation mechanism of Sections~\ref{sec:boundary}--\ref{sec:global} be quantified to obtain explicit logarithmic (or H\"older under a priori geometric bounds) stability estimates for recovering $(g, A, Q)$ up to diffeomorphism and unitary gauge from noisy Dirichlet-to-Neumann measurements on a single patch $\Gamma$?
+\end{openquestion}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem[AGTU11]{AGTU11}
+P.~Albin, C.~Guillarmou, L.~Tzou, and G.~Uhlmann,
+\emph{Inverse boundary problems for systems in two dimensions},
+Ann. Henri Poincar\'e \textbf{14} (2013), no.~6, 1551--1571,
+doi:\href{https://doi.org/10.1007/s00023-012-0229-1}{10.1007/s00023-012-0229-1}; arXiv:1105.4565v1.
+
+\bibitem[Cal80]{Cal80}
+A.-P.~Calder\'on,
+\emph{On an inverse boundary value problem},
+Seminar on Numerical Analysis and its Applications to Continuum Physics (Rio de Janeiro, 1980),
+Soc. Brasil. Mat., pp.~65--73.
+
+\bibitem[Cek17]{Cek17}
+M.~Ceki\'c,
+\emph{Calder\'on problem for connections},
+Comm. Partial Differential Equations \textbf{42} (2017), no.~11, 1781--1836,
+doi:\href{https://doi.org/10.1080/03605302.2017.1390678}{10.1080/03605302.2017.1390678}; arXiv:1610.02985v2.
+
+\bibitem[Cek20]{Cek20}
+M.~Ceki\'c,
+\emph{Calder\'on problem for Yang--Mills connections},
+J. Spectr. Theory \textbf{10} (2020), no.~2, 463--513,
+doi:\href{https://doi.org/10.4171/JST/302}{10.4171/JST/302}; arXiv:1704.01362v2.
+
+\bibitem[Cek24]{Cek24}
+M.~Ceki\'c,
+\emph{Calder\'on problem for systems via complex parallel transport},
+SIAM J. Math. Anal. \textbf{57} (2025), no.~4, 3524--3560,
+doi:\href{https://doi.org/10.1137/24M166574X}{10.1137/24M166574X}; arXiv:2309.09348v3.
+
+\bibitem[CLLT26]{CLLT26}
+C.~I.~C\^arstea, T.~Liimatainen, Y.-H.~Lin, and W.~Trad,
+\emph{The conformal Poisson embedding method for the anisotropic Calder\'on problem with a potential},
+arXiv:2610.13592v1 (October 2026).
+
+\bibitem[CO26]{CO26}
+C.~I.~C\^arstea and L.~Oksanen,
+\emph{Formal proof of an anisotropic Calder\'on uniqueness theorem},
+arXiv:2611.10537v2 (December 2026).
+
+\bibitem[GK25]{GK25}
+R.~Gabdurakhmanov and G.~Kokarev,
+\emph{On Calder\'on's problem for the connection Laplacian},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{155} (2025), no.~3, 1087--1112,
+doi:\href{https://doi.org/10.1017/prm.2023.127}{10.1017/prm.2023.127}; arXiv:2112.13419v3.
+
+\bibitem[Hor85]{Hor85}
+L.~H\"ormander,
+\emph{The Analysis of Linear Partial Differential Operators IV: Fourier Integral Operators},
+Grundlehren der mathematischen Wissenschaften \textbf{275}, Springer-Verlag, Berlin, 1985 (Chapter~XXVIII).
+
+\bibitem[LLS18]{LLS18}
+M.~Lassas, T.~Liimatainen, and M.~Salo,
+\emph{The Poisson embedding approach to the Calder\'on problem},
+Math. Ann. \textbf{377} (2020), nos.~1--2, 19--67,
+doi:\href{https://doi.org/10.1007/s00208-019-01818-3}{10.1007/s00208-019-01818-3}; arXiv:1806.04954v1.
+
+\bibitem[LU01]{LU01}
+M.~Lassas and G.~Uhlmann,
+\emph{On determining a Riemannian manifold from the Dirichlet-to-Neumann map},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{34} (2001), no.~5, 771--787,
+doi:\href{https://doi.org/10.1016/S0012-9593(01)01076-X}{10.1016/S0012-9593(01)01076-X}.
+
+\bibitem[LU89]{LU89}
+J.~M.~Lee and G.~Uhlmann,
+\emph{Determining anisotropic real-analytic conductivities by boundary measurements},
+Comm. Pure Appl. Math. \textbf{42} (1989), no.~8, 1097--1112,
+doi:\href{https://doi.org/10.1002/cpa.3160420804}{10.1002/cpa.3160420804}.
+
+\bibitem[Ope26a]{Ope26a}
+OpenAI,
+\emph{Smooth anisotropic uniqueness in the Calder\'on problem from one boundary patch},
+September 24, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Smooth-Anisotropic-Uniqueness-in-the-Calderon-Problem-from-One-Boundary-Patch-September-24-2026/paper.pdf}
+
+\bibitem[Ope26b]{Ope26b}
+OpenAI,
+\emph{Determination of a metric and a unitary connection from one boundary patch},
+October 5, 2026,
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Determination-of-a-metric-and-a-unitary-connection-from-one-boundary-patch-October-5-2026/paper.pdf}
+
+\bibitem[SU87]{SU87}
+J.~Sylvester and G.~Uhlmann,
+\emph{A global uniqueness theorem for an inverse boundary value problem},
+Ann. of Math. (2) \textbf{125} (1987), no.~1, 153--169,
+doi:\href{https://doi.org/10.2307/1971291}{10.2307/1971291}.
+
+\bibitem[Tay11]{Tay11}
+M.~E.~Taylor,
+\emph{Partial Differential Equations I: Basic Theory},
+2nd ed., Applied Mathematical Sciences \textbf{115}, Springer, New York, 2011,
+doi:\href{https://doi.org/10.1007/978-1-4419-7055-8}{10.1007/978-1-4419-7055-8}.
+
+\end{thebibliography}
+
+\end{document}

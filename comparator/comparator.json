@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "AnisoCalderon",
+  "definition_names": [],
+  "theorem_names": [
+    "AnisoCalderon.eq_2_5_symbol_split",
+    "AnisoCalderon.eq_2_9_two_frequency",
+    "AnisoCalderon.eq_6_11_finrank_V0",
+    "AnisoCalderon.eq_6_11_q_split",
+    "AnisoCalderon.eq_6_12_d_formula",
+    "AnisoCalderon.rem_6_4_rank_one",
+    "AnisoCalderon.lem_6_5_cubic_vanishes",
+    "AnisoCalderon.eq_6_18_drift",
+    "AnisoCalderon.eq_7_11_christoffel_trace",
+    "AnisoCalderon.eq_7_13_7_14_gauge",
+    "AnisoCalderon.eq_7_15_exp_laplacian",
+    "AnisoCalderon.eq_7_16_to_7_5",
+    "AnisoCalderon.eq_7_17_contractions",
+    "AnisoCalderon.eq_7_19_to_7_21",
+    "AnisoCalderon.eq_7_24_trace_equation",
+    "AnisoCalderon.eq_7_25_integral",
+    "AnisoCalderon.eq_7_31_omega_zero",
+    "AnisoCalderon.prop_7_3_case1",
+    "AnisoCalderon.prop_7_3_case3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
