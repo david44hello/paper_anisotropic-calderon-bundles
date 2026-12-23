@@ -1,9 +1,13 @@
 # One Boundary Patch Solves Calderón's (1980) Inverse Problem for Smooth Bundles, Connections, and Potentials
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/HFKRK.PKTRS  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25550683  
+**Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.25324514  
+**Preprint (Hexagon):** https://hexagonmath.org/2612.04546
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source with figures, and Lean 4 formalization companion (`lean/` and `comparator/`) for *One Boundary Patch Solves Calderón's (1980) Inverse Problem for Smooth Bundles, Connections, and Potentials*.
+This repository contains the manuscript, its LaTeX source, and the Lean 4 formalization (`lean/`, `comparator/`).
 
 ## Summary
 
@@ -13,16 +17,16 @@ We prove global one-patch uniqueness for the smooth (`C^∞`) anisotropic Calder
 
 | Path | Description |
 | --- | --- |
-| `paper/anisotropic_calderon_bundles_v1.pdf` | Frozen `v1` manuscript PDF (34 pages) |
-| `paper/anisotropic_calderon_bundles.tex` | Public LaTeX source for `v1` |
+| `paper/anisotropic_calderon_bundles_v2.pdf` | Manuscript PDF (`v2`, 34 pages) |
+| `paper/anisotropic_calderon_bundles_v2.tex` | LaTeX source (`v2`) |
 | `paper/figures/` | Two vector figure PDFs |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`AnisoCalderon`, `18` unconditional `PROVED` + `1` conditional `PROVED GIVEN` = `19` mapped declarations across `16` `.lean` files, `0` custom axioms) |
+| `lean/` | Lean 4 formalization, statement by statement in `lean/CLAIM_MAP.tsv` |
 | `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
 | `SHA256SUMS` | SHA-256 checksums for the manuscript, source, figures, repository metadata, and frozen statement digest |
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`18` unconditional `PROVED` + `1` conditional `PROVED GIVEN` = `19` mapped declarations, `0` custom axioms; Theorems 1.1–1.4, elliptic boundary-value theory, and Lemma 7.2 kept in paper):** The local algebra on which the proofs rest is verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`: the splitting (2.5) of the boundary symbol identity (2.2), the two-frequency identity (2.9) at the level of values, the matrix bookkeeping (6.11)–(6.12) and Remark 6.4, the vanishing of homogeneous cubic conformal Killing fields in Lemma 6.5, the drift step (6.18) given the spanning of Lemma 6.1, the identities (7.11), (7.13)–(7.14) and the exponential step of (7.15), the passage from (7.16) to (7.5), the contractions (7.17), the identities (7.19)–(7.21) from the Ricci difference formula, and the elimination of the conformal factor in Proposition 7.3 (in Case 1 from (7.5) given open-set unique continuation, and in Case 3 from (7.27) once (7.30) holds). Theorems 1.1–1.4 as stated, the elliptic boundary-value theory behind them, and Lemma 7.2 remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_anisotropic-calderon-bundles/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 8 of 19 checked statements are proved unconditionally (Equation 6.11, the algebra of Remark 6.4, the claim on cubic fields in the proof of Lemma 6.5, Equations 7.11 and 7.25, a step of Equation 7.15, and the contractions after Equation 7.17), and 11 (Equations 2.5, 6.12, 7.13, 7.14, 7.19–7.21, 7.24, and 7.31, the values in Equation 2.9, the last step after Equation 6.18, the step from Equation 7.16 to 7.5, and the vanishing of the conformal exponent in Cases 1 and 3 of Proposition 7.3) are proved from identities that this paper proves by hand in Sections 2, 6, and 7, such as Equations 2.2, 6.3, 7.5, 7.16, 7.27, and 7.30, the first-order identity before Equation 7.13, the difference formula for Ricci tensors, and Lemma 6.1, and in Case 1 also from unique continuation, cited from, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The theorems, corollaries, lemmas, and propositions are not formalized as stated.
 
 ## How to Verify
 
